@@ -148,7 +148,7 @@ h2.name{font-family:var(--display);font-weight:700;line-height:1.12;letter-spaci
 .orbit i:nth-child(1){inset:6%;animation-duration:36s}
 .orbit i:nth-child(2){inset:20%;border-color:rgba(var(--rgb-soft),.22);animation-duration:24s;animation-direction:reverse}
 .orbit i:nth-child(3){inset:34%;border-color:rgba(var(--rgb-soft),.16);animation-duration:14s}
-/* Geocentric: the Earth sits at the centre, and the sun, the moon and a
+/* Geocentric: the Earth sits at the center, and the sun, the moon and a
    planet circle around it. The old single orbiter is no longer used. */
 .orbit i::after{content:"";position:absolute;left:50%;border-radius:50%}
 .orbit i:nth-child(1)::after{top:-8px;width:16px;height:16px;margin-left:-8px;background:radial-gradient(circle at 35% 35%,#ffe9a8,#f5b942 55%,#c77f1a);box-shadow:0 0 22px 6px rgba(245,185,66,.55)}
