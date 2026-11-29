@@ -41,8 +41,9 @@
   scene.add(rig);
 
   var LOGO_H = 3.6, LOGO_W = LOGO_H * 651 / 1100;
-  var arcs = [], shards = [], parts, partData, logoGroup, glow;
+  var shards = [], parts, partData, logoGroup, glow;
   var clouds = [], pulseStart = -10, lastT = 0, hoverCool = 0;
+  var boltPlane, boltCtx, boltTex, boltT = -10, nextBolt = 3.2;
 
   function soft(size, stops){
     var c = document.createElement('canvas'); c.width = c.height = size;
@@ -96,7 +97,7 @@
       var cw = 5 + Math.random()*6;
       cs.scale.set(cw, cw*.55, 1);
       cs.position.set((Math.random()-.5)*11, 1.2 + Math.random()*2.6, -2.5 - Math.random()*2);
-      clouds.push({ o:cs, x0:cs.position.x, sp:.05 + Math.random()*.08, ph:Math.random()*6.28 });
+      clouds.push({ o:cs, x0:cs.position.x, sp:.05 + Math.random()*.08, ph:Math.random()*6.28, b:cs.material.opacity });
       scene.add(cs);
     }
 
@@ -111,16 +112,17 @@
       rig.add(sm);
     }
 
-    /* lightning arcs around the logo */
-    var AC = mobile ? 2 : 3, PN = 14;
-    for (var a = 0; a < AC; a++){
-      var g = new THREE.BufferGeometry();
-      g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(PN*3), 3));
-      var line = new THREE.Line(g, new THREE.LineBasicMaterial({color: col(THEME.arc), transparent:true, opacity:0, blending:THREE.AdditiveBlending, depthWrite:false}));
-      line.frustumCulled = false;
-      arcs.push({line:line, n:PN, next:Math.random()*2, life:0});
-      rig.add(line);
-    }
+    /* realistic storm lightning: a canvas plane behind the logo. Each
+       strike is drawn fresh with fractal branched bolts, a white hot core
+       and a soft blue white glow, then flickered like a real strike. */
+    var bc = document.createElement('canvas'); bc.width = 1536; bc.height = 768;
+    boltCtx = bc.getContext('2d');
+    boltTex = new THREE.CanvasTexture(bc); boltTex.encoding = THREE.sRGBEncoding;
+    boltPlane = new THREE.Mesh(new THREE.PlaneGeometry(17, 8.5),
+      new THREE.MeshBasicMaterial({ map: boltTex, transparent:true, opacity:0, blending:THREE.AdditiveBlending, depthWrite:false }));
+    boltPlane.position.set(0, .6, -1.8);
+    boltPlane.frustumCulled = false;
+    scene.add(boltPlane);
 
     /* drifting particles (outside the tilt rig so they parallax separately) */
     var PC = mobile ? 260 : 620;
@@ -141,23 +143,70 @@
     start();
   }
 
-  function arcUpdate(a){
-    var arr = a.line.geometry.attributes.position.array;
-    var base = Math.random()*Math.PI*2, r0 = 2.2 + Math.random()*.7, span = .5 + Math.random()*.9;
-    for (var i = 0; i < a.n; i++){
-      var u = i/(a.n-1), ang = base + u*span, j = (i>0 && i<a.n-1) ? 1 : 0;
-      var r = r0 + (Math.random()-.5)*.35*j;
-      arr[i*3]   = Math.cos(ang)*r;
-      arr[i*3+1] = Math.sin(ang)*r*.92;
-      arr[i*3+2] = (Math.random()-.5)*.5*j;
+  /* fractal bolt path: recursive midpoint displacement, so the channel
+     kinks at every scale the way a real lightning channel does */
+  function genBolt(x0, y0, x1, y1, disp, pts){
+    var mx = (x0 + x1)/2 + (Math.random()-.5)*2*disp;
+    var my = (y0 + y1)/2 + (Math.random()-.5)*disp*.6;
+    if (disp < 4){ pts.push([x1, y1]); return pts; }
+    genBolt(x0, y0, mx, my, disp*.55, pts);
+    genBolt(mx, my, x1, y1, disp*.55, pts);
+    return pts;
+  }
+  function strokeBolt(pts, w, style, blur){
+    var g = boltCtx;
+    g.beginPath(); g.moveTo(pts[0][0], pts[0][1]);
+    for (var i = 1; i < pts.length; i++) g.lineTo(pts[i][0], pts[i][1]);
+    g.lineWidth = w; g.strokeStyle = style; g.lineJoin = 'round'; g.lineCap = 'round';
+    g.shadowBlur = blur; g.stroke(); g.shadowBlur = 0;
+  }
+  function fireBolt(){
+    if (!boltCtx) return;
+    var g = boltCtx, W = 1536, H = 768;
+    g.clearRect(0, 0, W, H);
+    var sheet = Math.random() < .25;               /* cloud to cloud sheet flash */
+    var x = W * (.08 + Math.random()*.84);
+    var yEnd = sheet ? H*(.2 + Math.random()*.2) : H*(.58 + Math.random()*.3);
+    var main = genBolt(x, -30, x + (Math.random()-.5)*180, yEnd, 90, [[x, -30]]);
+    /* the flash that lights the clouds around the strike */
+    var fg = g.createRadialGradient(x, 60, 0, x, 60, sheet ? 720 : 560);
+    fg.addColorStop(0, 'rgba(150,195,255,.5)'); fg.addColorStop(1, 'rgba(150,195,255,0)');
+    g.fillStyle = fg; g.fillRect(0, 0, W, H);
+    var paths = [main];
+    var nb = 2 + Math.floor(Math.random()*4);
+    for (var b = 0; b < nb; b++){
+      var idx = Math.floor(main.length * (.25 + Math.random()*.45));
+      var p = main[Math.min(idx, main.length-1)];
+      var side = Math.random() < .5 ? -1 : 1;
+      paths.push(genBolt(p[0], p[1], p[0] + side*(70 + Math.random()*220), p[1] + 130 + Math.random()*230, 42, [[p[0], p[1]]]));
     }
-    a.line.geometry.attributes.position.needsUpdate = true;
+    for (var i = 0; i < paths.length; i++){
+      var w = i === 0 ? 1 : .5;
+      strokeBolt(paths[i], 15*w, 'rgba(70,130,255,.10)', 30);
+      strokeBolt(paths[i], 7*w,  'rgba(120,180,255,.30)', 26);
+      strokeBolt(paths[i], 3*w,  'rgba(190,220,255,.75)', 16);
+      strokeBolt(paths[i], 1.6*w,'rgba(255,255,255,.98)', 8);
+    }
+    boltTex.needsUpdate = true;
+    boltT = lastT;
+  }
+  /* flicker envelope of a real strike: hard flash, dip, restrike, fade */
+  var FLICK = [[0,1],[.1,.12],[.2,.95],[.34,.3],[.46,.75],[.62,.25],[1,0]];
+  function flickK(t){
+    for (var i = 1; i < FLICK.length; i++){
+      if (t <= FLICK[i][0]){
+        var a = FLICK[i-1], b = FLICK[i];
+        return a[1] + (b[1]-a[1]) * ((t - a[0]) / (b[0] - a[0]));
+      }
+    }
+    return 0;
   }
 
-  /* a strike: every arc fires at once and the logo pulses with energy */
+  /* a strike: a real bolt in the sky and the logo pulses with energy */
   function strike(){
     if (!ready || reduce) return;
-    arcs.forEach(function(a){ arcUpdate(a); a.life = .16 + Math.random()*.1; a.on = lastT + a.life; a.next = lastT + a.life + .35 + Math.random()*1.6; });
+    fireBolt();
+    nextBolt = lastT + 2.8 + Math.random()*6.5;
     pulseStart = lastT;
   }
 
@@ -217,10 +266,10 @@
       s.o.position.y = s.y0 + Math.sin(t*s.sp + s.ph)*.25;
     });
 
-    arcs.forEach(function(a){
-      if (t > a.next){ arcUpdate(a); a.life = .06 + Math.random()*.12; a.next = t + a.life + .35 + Math.random()*1.6; a.on = t + a.life; }
-      a.line.material.opacity = t < (a.on||0) ? .55 + Math.random()*.45 : 0;
-    });
+    if (!reduce && t > nextBolt){ fireBolt(); nextBolt = t + 2.8 + Math.random()*6.5; }
+    var bk = (t - boltT) < .55 ? flickK(Math.max(0, (t - boltT) / .55)) : 0;
+    if (boltPlane) boltPlane.material.opacity = bk;
+    clouds.forEach(function(c){ c.o.material.opacity = Math.min(1, c.b + bk*.35); });
 
     var arr = parts.geometry.attributes.position.array;
     for (var i = 0; i < partData.length; i++){
