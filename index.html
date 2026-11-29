@@ -129,8 +129,10 @@
       <a href="index.html#music">Music</a>
       <a href="index.html#unity">Unity</a>
       <a href="/podcast">Podcast</a>
+      <a href="about.html">About</a>
+      <a href="https://iqualityonline.com/">Shop</a>
       <a href="https://www.instagram.com/theprophetscircle/" target="_blank" rel="noopener">The Prophet's Circle</a>
-      <a href="index.html#membership">Membership</a>
+      <a href="index.html#membership">The Circle</a>
       <a class="btn hear" href="index.html#music"><span class="lg">Hear the music</span><span class="sm">Music</span></a>
     </nav>
     <button class="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mnav"><span></span><span></span><span></span></button>
@@ -139,8 +141,10 @@
     <div class="wrap">
       <a href="index.html#music">Music</a>
       <a href="/podcast">The Zeus Podcast</a>
+      <a href="about.html">About</a>
+      <a href="https://iqualityonline.com/">Shop</a>
       <a href="https://www.instagram.com/theprophetscircle/" target="_blank" rel="noopener">The Prophet's Circle</a>
-      <a href="index.html#membership">Membership</a>
+      <a href="index.html#membership">The Circle</a>
     </div>
   </div>
 </header>
@@ -306,7 +310,7 @@
       <a href="/podcast">The Zeus Podcast</a>
       <a href="links.html">All links</a>
       <a href="https://www.instagram.com/theprophetscircle/" target="_blank" rel="noopener">The Prophet's Circle</a>
-      <a href="index.html#membership">Membership</a>
+      <a href="index.html#membership">The Circle</a>
       <a href="https://iqualityonline.com/" target="_blank" rel="noopener">Books and guides</a>
       <a href="https://open.spotify.com/artist/5orsEGpptFpSh7wBzyQkyI" target="_blank" rel="noopener">Spotify</a>
       <a href="https://www.youtube.com/@thezeuspodcastnetwork" target="_blank" rel="noopener">YouTube</a>
@@ -478,5 +482,18 @@
   });
 })();
 </script>
+
+<style>
+/* UX pass 30 Nov 2026: clearer navigation, bigger tap targets, anchors clear the fixed header */
+html{ scroll-behavior:smooth; }
+@media (prefers-reduced-motion: reduce){ html{ scroll-behavior:auto; } }
+section[id], div[id], main[id]{ scroll-margin-top:104px; }
+a:focus-visible, button:focus-visible{ outline:3px solid #F3D58A; outline-offset:2px; }
+@media (pointer:coarse){
+  header nav a, .mnav a, footer a{ min-height:44px; display:inline-flex; align-items:center; padding:.5rem .75rem; }
+  .btn, a.btn, button{ min-height:44px; }
+}
+footer a{ font-size:1rem; }
+</style>
 </body>
 </html>
