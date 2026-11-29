@@ -42,6 +42,7 @@
 
   var LOGO_H = 3.6, LOGO_W = LOGO_H * 651 / 1100;
   var arcs = [], shards = [], parts, partData, logoGroup, glow;
+  var clouds = [], pulseStart = -10, lastT = 0, hoverCool = 0;
 
   function soft(size, stops){
     var c = document.createElement('canvas'); c.width = c.height = size;
@@ -86,6 +87,18 @@
       blending: THREE.AdditiveBlending, depthWrite:false, transparent:true }));
     glow.scale.set(9.5, 9.5, 1); glow.position.z = -1.2;
     rig.add(glow);
+
+    /* storm clouds drifting behind the logo: big soft dark sprites, no rings anywhere */
+    var cloudTex = soft(256, [[0,'rgba(26,52,88,.85)'],[.55,'rgba(16,34,60,.5)'],[1,'rgba(10,22,40,0)']]);
+    var CN = mobile ? 7 : 11;
+    for (var ci = 0; ci < CN; ci++){
+      var cs = new THREE.Sprite(new THREE.SpriteMaterial({ map: cloudTex, depthWrite:false, transparent:true, opacity:.5 + Math.random()*.35 }));
+      var cw = 5 + Math.random()*6;
+      cs.scale.set(cw, cw*.55, 1);
+      cs.position.set((Math.random()-.5)*11, 1.2 + Math.random()*2.6, -2.5 - Math.random()*2);
+      clouds.push({ o:cs, x0:cs.position.x, sp:.05 + Math.random()*.08, ph:Math.random()*6.28 });
+      scene.add(cs);
+    }
 
     /* floating wire shards */
     var SC = mobile ? 7 : 15;
@@ -141,6 +154,13 @@
     a.line.geometry.attributes.position.needsUpdate = true;
   }
 
+  /* a strike: every arc fires at once and the logo pulses with energy */
+  function strike(){
+    if (!ready || reduce) return;
+    arcs.forEach(function(a){ arcUpdate(a); a.life = .16 + Math.random()*.1; a.on = lastT + a.life; a.next = lastT + a.life + .35 + Math.random()*1.6; });
+    pulseStart = lastT;
+  }
+
   /* sizing */
   function layout(){
     if (!logoGroup) return;
@@ -179,13 +199,18 @@
   /* render loop */
   var ready = false, running = false, raf = 0, inView = true, t0 = performance.now(), last = t0;
   function draw(t){
+    lastT = t;
     var dy = Math.sin(t*.5)*.12, dx = Math.cos(t*.4)*.04;
     if (!reduce){
       rig.rotation.y += ((px*.5 + dy) - rig.rotation.y) * .06;
       rig.rotation.x += ((py*.28 + dx) - rig.rotation.x) * .06;
     }
     logoGroup.position.y = Math.sin(t*.9)*.07;
-    glow.material.opacity = .85 + Math.sin(t*1.3)*.15;
+    var pe = (t - pulseStart) / .38, pk = (pe >= 0 && pe < 1) ? Math.sin(Math.PI * pe) : 0;
+    logoGroup.scale.setScalar(1 + .07 * pk);
+    glow.material.opacity = Math.min(1, .85 + Math.sin(t*1.3)*.15 + .3 * pk);
+    glow.scale.set(9.5 + 2.4 * pk, 9.5 + 2.4 * pk, 1);
+    clouds.forEach(function(c){ c.o.position.x = c.x0 + Math.sin(t * c.sp + c.ph) * .8; });
 
     shards.forEach(function(s){
       s.o.rotation.x += s.rx; s.o.rotation.y += s.ry;
@@ -235,6 +260,19 @@
 
   /* a lost GPU context should fall back to the flat logo instead of a blank hero */
   renderer.domElement.addEventListener('webglcontextlost', function(e){ e.preventDefault(); stop(); root.classList.add('no3d'); });
+
+  host.addEventListener('pointerdown', function(){ strike(); });
+  var hv = new THREE.Vector3();
+  window.addEventListener('pointermove', function(e){
+    if (!ready || reduce || !logoGroup) return;
+    var r = host.getBoundingClientRect();
+    if (!r.width || e.clientY < r.top || e.clientY > r.bottom) { host.style.cursor = ''; return; }
+    hv.copy(rig.position).project(camera);
+    var sx = (hv.x * .5 + .5) * r.width + r.left, sy = (-hv.y * .5 + .5) * r.height + r.top;
+    var near = Math.hypot(e.clientX - sx, e.clientY - sy) < Math.min(r.width, r.height) * .34;
+    host.style.cursor = near ? 'pointer' : '';
+    if (near && performance.now() > hoverCool){ hoverCool = performance.now() + 1600; strike(); }
+  }, {passive:true});
 
   new THREE.TextureLoader().load(m[1], build, undefined, function(){ root.classList.add('no3d'); });
 })();
