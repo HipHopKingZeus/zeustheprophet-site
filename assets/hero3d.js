@@ -115,7 +115,7 @@
     /* realistic storm lightning: a canvas plane behind the logo. Each
        strike is drawn fresh with fractal branched bolts, a white hot core
        and a soft blue white glow, then flickered like a real strike. */
-    var bc = document.createElement('canvas'); bc.width = 1536; bc.height = 768;
+    var bc = document.createElement('canvas'); bc.width = 2048; bc.height = 1024;
     boltCtx = bc.getContext('2d');
     boltTex = new THREE.CanvasTexture(bc); boltTex.encoding = THREE.sRGBEncoding;
     boltPlane = new THREE.Mesh(new THREE.PlaneGeometry(17, 8.5),
@@ -160,38 +160,69 @@
     g.lineWidth = w; g.strokeStyle = style; g.lineJoin = 'round'; g.lineCap = 'round';
     g.shadowBlur = blur; g.stroke(); g.shadowBlur = 0;
   }
+  /* branches taper as they leave the main channel, like real leaders */
+  function strokeTapered(pts, w0, style, blur){
+    var g = boltCtx;
+    g.strokeStyle = style; g.lineJoin = 'round'; g.lineCap = 'round'; g.shadowBlur = blur;
+    for (var i = 1; i < pts.length; i++){
+      var u = i / (pts.length - 1);
+      g.beginPath(); g.moveTo(pts[i-1][0], pts[i-1][1]); g.lineTo(pts[i][0], pts[i][1]);
+      g.lineWidth = Math.max(.5, w0 * (1 - u * .78)); g.stroke();
+    }
+    g.shadowBlur = 0;
+  }
+  function boltGap(){ return Math.random() < .16 ? .4 + Math.random()*.9 : 3 + Math.random()*5.5; }
   function fireBolt(){
     if (!boltCtx) return;
-    var g = boltCtx, W = 1536, H = 768;
+    var g = boltCtx, W = 2048, H = 1024;
     g.clearRect(0, 0, W, H);
-    var sheet = Math.random() < .25;               /* cloud to cloud sheet flash */
-    var x = W * (.08 + Math.random()*.84);
-    var yEnd = sheet ? H*(.2 + Math.random()*.2) : H*(.58 + Math.random()*.3);
-    var main = genBolt(x, -30, x + (Math.random()-.5)*180, yEnd, 90, [[x, -30]]);
-    /* the flash that lights the clouds around the strike */
-    var fg = g.createRadialGradient(x, 60, 0, x, 60, sheet ? 720 : 560);
-    fg.addColorStop(0, 'rgba(150,195,255,.5)'); fg.addColorStop(1, 'rgba(150,195,255,0)');
+    var sheet = Math.random() < .22;               /* cloud to cloud sheet flash */
+    var x = W * (.06 + Math.random()*.88);
+    var yEnd = sheet ? H*(.18 + Math.random()*.22) : H*(.6 + Math.random()*.3);
+    var main = genBolt(x, -40, x + (Math.random()-.5)*260, yEnd, 120, [[x, -40]]);
+    /* a broad wash of light lifts the whole sky, the way a real strike
+       caught on camera blows out the frame around the channel */
+    var wash = g.createLinearGradient(0, 0, 0, H);
+    wash.addColorStop(0, 'rgba(120,170,255,.16)'); wash.addColorStop(.55, 'rgba(90,140,255,.05)'); wash.addColorStop(1, 'rgba(90,140,255,0)');
+    g.fillStyle = wash; g.fillRect(0, 0, W, H);
+    /* localised light blooming inside the cloud around the strike */
+    var fg = g.createRadialGradient(x, 80, 0, x, 80, sheet ? 980 : 780);
+    fg.addColorStop(0, 'rgba(165,205,255,.55)'); fg.addColorStop(.5, 'rgba(130,175,255,.18)'); fg.addColorStop(1, 'rgba(130,175,255,0)');
     g.fillStyle = fg; g.fillRect(0, 0, W, H);
-    var paths = [main];
-    var nb = 2 + Math.floor(Math.random()*4);
+    var paths = [{ pts: main, w: 1 }];
+    if (Math.random() < .35){                      /* restrike echo down a near identical channel */
+      var ex = 9 + Math.random()*10;
+      paths.push({ pts: main.map(function(p){ return [p[0] + ex, p[1]]; }), w: .38 });
+    }
+    var nb = 3 + Math.floor(Math.random()*4);
     for (var b = 0; b < nb; b++){
-      var idx = Math.floor(main.length * (.25 + Math.random()*.45));
+      var idx = Math.floor(main.length * (.22 + Math.random()*.5));
       var p = main[Math.min(idx, main.length-1)];
       var side = Math.random() < .5 ? -1 : 1;
-      paths.push(genBolt(p[0], p[1], p[0] + side*(70 + Math.random()*220), p[1] + 130 + Math.random()*230, 42, [[p[0], p[1]]]));
+      paths.push({ pts: genBolt(p[0], p[1], p[0] + side*(90 + Math.random()*300), p[1] + 170 + Math.random()*300, 56, [[p[0], p[1]]]), w: .5 });
     }
+    /* the faint stepped leader that feels its way down before the return stroke */
+    g.save(); g.setLineDash([16, 26]);
+    strokeBolt(main, 3, 'rgba(170,160,255,.13)', 0);
+    g.restore();
     for (var i = 0; i < paths.length; i++){
-      var w = i === 0 ? 1 : .5;
-      strokeBolt(paths[i], 15*w, 'rgba(70,130,255,.10)', 30);
-      strokeBolt(paths[i], 7*w,  'rgba(120,180,255,.30)', 26);
-      strokeBolt(paths[i], 3*w,  'rgba(190,220,255,.75)', 16);
-      strokeBolt(paths[i], 1.6*w,'rgba(255,255,255,.98)', 8);
+      var P = paths[i], w = P.w;
+      strokeBolt(P.pts, 26*w, 'rgba(140,120,255,.07)', 40);   /* violet fringe */
+      strokeBolt(P.pts, 20*w, 'rgba(70,130,255,.10)', 34);    /* outer glow */
+      strokeBolt(P.pts, 9*w,  'rgba(120,180,255,.30)', 28);   /* blue white halo */
+      if (w < 1){
+        strokeTapered(P.pts, 4.5*w, 'rgba(190,220,255,.8)', 18);
+        strokeTapered(P.pts, 2.4*w, 'rgba(255,255,255,.95)', 10);
+      } else {
+        strokeBolt(P.pts, 4*w,   'rgba(190,220,255,.8)', 18); /* inner channel */
+        strokeBolt(P.pts, 2.2*w, 'rgba(255,255,255,.98)', 10);/* white hot core */
+      }
     }
     boltTex.needsUpdate = true;
     boltT = lastT;
   }
   /* flicker envelope of a real strike: hard flash, dip, restrike, fade */
-  var FLICK = [[0,1],[.1,.12],[.2,.95],[.34,.3],[.46,.75],[.62,.25],[1,0]];
+  var FLICK = [[0,1],[.08,.1],[.16,.95],[.3,.28],[.42,.8],[.55,.3],[.72,.12],[1,0]];
   function flickK(t){
     for (var i = 1; i < FLICK.length; i++){
       if (t <= FLICK[i][0]){
@@ -206,7 +237,7 @@
   function strike(){
     if (!ready || reduce) return;
     fireBolt();
-    nextBolt = lastT + 2.8 + Math.random()*6.5;
+    nextBolt = lastT + boltGap();
     pulseStart = lastT;
   }
 
@@ -266,10 +297,11 @@
       s.o.position.y = s.y0 + Math.sin(t*s.sp + s.ph)*.25;
     });
 
-    if (!reduce && t > nextBolt){ fireBolt(); nextBolt = t + 2.8 + Math.random()*6.5; }
-    var bk = (t - boltT) < .55 ? flickK(Math.max(0, (t - boltT) / .55)) : 0;
+    if (!reduce && t > nextBolt){ fireBolt(); nextBolt = t + boltGap(); }
+    var bk = (t - boltT) < .8 ? flickK(Math.max(0, (t - boltT) / .8)) : 0;
     if (boltPlane) boltPlane.material.opacity = bk;
-    clouds.forEach(function(c){ c.o.material.opacity = Math.min(1, c.b + bk*.35); });
+    if (glow) glow.material.opacity = Math.min(1, glow.material.opacity + bk*.3);
+    clouds.forEach(function(c){ c.o.material.opacity = Math.min(1, c.b + bk*.5); });
 
     var arr = parts.geometry.attributes.position.array;
     for (var i = 0; i < partData.length; i++){
