@@ -41,7 +41,7 @@
   scene.add(rig);
 
   var LOGO_H = 3.6, LOGO_W = LOGO_H * 651 / 1100;
-  var arcs = [], shards = [], parts, partData, ring, ring2, logoGroup, glow;
+  var arcs = [], shards = [], parts, partData, logoGroup, glow;
 
   function soft(size, stops){
     var c = document.createElement('canvas'); c.width = c.height = size;
@@ -86,16 +86,6 @@
       blending: THREE.AdditiveBlending, depthWrite:false, transparent:true }));
     glow.scale.set(9.5, 9.5, 1); glow.position.z = -1.2;
     rig.add(glow);
-
-    /* halo rings */
-    ring = new THREE.Mesh(new THREE.TorusGeometry(2.75, 0.014, 8, 220),
-      new THREE.MeshBasicMaterial({color: col(THEME.ring)}));
-    ring.rotation.set(1.18, 0.25, 0);
-    rig.add(ring);
-    ring2 = new THREE.Mesh(new THREE.TorusGeometry(2.75, 0.07, 8, 220),
-      new THREE.MeshBasicMaterial({color: col(THEME.ring2), transparent:true, opacity:.16, blending:THREE.AdditiveBlending, depthWrite:false}));
-    ring2.rotation.copy(ring.rotation);
-    rig.add(ring2);
 
     /* floating wire shards */
     var SC = mobile ? 7 : 15;
@@ -195,7 +185,6 @@
       rig.rotation.x += ((py*.28 + dx) - rig.rotation.x) * .06;
     }
     logoGroup.position.y = Math.sin(t*.9)*.07;
-    ring.rotation.z = t*.25; ring2.rotation.z = t*.25;
     glow.material.opacity = .85 + Math.sin(t*1.3)*.15;
 
     shards.forEach(function(s){
