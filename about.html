@@ -30,9 +30,7 @@
 <meta name="twitter:image" content="https://zeustheprophet.com/assets/og-zeus.jpg">
 <meta name="twitter:image:alt" content="Zeus The Prophet logo, a blue lightning Z, on black">
 <link rel="icon" type="image/png" href="assets/favicon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Anton&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="assets/logo-mark.webp" type="image/webp" fetchpriority="high">
 <link rel="stylesheet" href="assets/style.css">
 <script>document.documentElement.classList.add('js');</script>
 <style>.skip-link{position:absolute;left:16px;top:-70px;z-index:100;padding:12px 18px;border-radius:999px;background:#14a0ff;color:#fff;font-weight:700;font-size:16px;text-decoration:none;transition:top .2s ease}.skip-link:focus{top:12px;outline:2px solid #8cc8ff;outline-offset:3px}</style>
@@ -105,7 +103,7 @@
 <a class="skip-link" href="#top">Skip to main content</a>
 <header class="nav">
   <div class="wrap">
-    <a class="brand" href="index.html" aria-label="Zeus The Prophet home"><div class="mark" aria-hidden="true"></div><span>Zeus The Prophet</span></a>
+    <a class="brand" href="index.html"><img class="mark" src="assets/logo-mark.webp" width="26" height="40" alt=""><span>Zeus The Prophet</span></a>
     <nav class="nav-links" aria-label="Main">
       <a href="index.html#music">Music</a>
       <a href="music.html">All Tracks</a>
@@ -161,7 +159,6 @@
 </footer>
 <script>
 (function(){
-  var live = /(^|\.)zeustheprophet\.com$|\.pages\.dev$/.test(location.hostname);
   function load(f){
     var i = document.createElement('iframe');
     i.src = f.getAttribute('data-src');
@@ -174,7 +171,6 @@
     f.replaceWith(i);
   }
   document.querySelectorAll('.fac').forEach(function(f){
-    if (live) { load(f); return; }
     f.querySelector('.fac-btn').addEventListener('click', function(){ load(f); });
   });
 })();
@@ -252,6 +248,6 @@ a:focus-visible, button:focus-visible{ outline:3px solid #F3D58A; outline-offset
 }
 footer a{ font-size:1rem; }
 </style>
-<script data-goatcounter="https://zeustheprophet.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script data-goatcounter="https://zeustheprophet.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>
