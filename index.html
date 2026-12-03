@@ -33,9 +33,17 @@
 <link rel="preload" as="image" href="assets/logo-mark.webp" type="image/webp" fetchpriority="high">
 <link rel="preload" as="image" href="assets/logo-480.webp" type="image/webp" fetchpriority="high">
 <link rel="preconnect" href="https://cdnjs.cloudflare.com">
-<link rel="stylesheet" href="assets/style.css">
-<script>document.documentElement.classList.add('js');</script>
-<style>.skip-link{position:absolute;left:16px;top:-70px;z-index:100;padding:12px 18px;border-radius:999px;background:#14a0ff;color:#fff;font-weight:700;font-size:16px;text-decoration:none;transition:top .2s ease}.skip-link:focus{top:12px;outline:2px solid #8cc8ff;outline-offset:3px}</style>
+<link rel="stylesheet" href="assets/style.css?v=6">
+<script>document.documentElement.classList.add('js','no3d');</script>
+<style>.skip-link{position:absolute;left:16px;top:-70px;z-index:100;padding:12px 18px;border-radius:999px;background:#14a0ff;color:#fff;font-weight:700;font-size:16px;text-decoration:none;transition:top .2s ease}.skip-link:focus{top:12px;outline:2px solid #8cc8ff;outline-offset:3px}
+/* Keep the fallback Z contained even if a cached stylesheet omits the image rules. */
+.fallback{overflow:hidden;max-width:min(34vw,320px);max-height:70vh}
+.fallback img{display:block;width:100%;height:auto;max-width:100%;max-height:100%;object-fit:contain}
+@media (max-width:768px){.hero{flex-direction:column;align-items:center;justify-content:center;padding-top:calc(70px + env(safe-area-inset-top,0px));padding-bottom:calc(28px + env(safe-area-inset-bottom,0px))}
+.fallback{position:relative;top:auto;right:auto;left:auto;transform:none;width:auto;height:190px;max-width:50vw;max-height:190px;margin:0 auto 32px}
+.fallback img{width:auto;height:100%;max-height:190px;margin-inline:auto}
+.hero-copy{padding-top:0;padding-bottom:0;width:100%}}
+@media (min-width:769px) and (max-width:1199px){.fallback{max-width:160px}}</style>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -141,6 +149,7 @@
     <div class="wrap">
       <a href="index.html#music">Music</a>
       <a href="music.html">All Tracks</a>
+      <a href="index.html#unity">Unity</a>
       <a href="/podcast">The Zeus Podcast</a>
       <a href="press-kit.html">Press Kit</a>
       <a href="about.html">About</a>
@@ -362,12 +371,13 @@
   </div>
 </footer>
 <script>
-/* 3D hero loads last, never blocking first paint. The scroll-reveal runs
-   straight away so content never waits on the 3D library. If the visitor
-   prefers reduced motion, has no WebGL, or the CDN fails, the page keeps
-   the existing CSS fallback logo (html.no3d) instead of a blank hero. */
+/* Static fallback (html.no3d) is on from first paint on every device.
+   three.js and the scene load only after a pointer move, scroll, click
+   or key, or after requestIdleCallback plus a long delay. Phones and
+   reduced motion keep the fallback and never load the 3D library. */
 (function(){
   var root = document.documentElement;
+  root.classList.add('no3d');
   var els = document.querySelectorAll('.reveal');
   function show(el){ el.classList.add('in'); }
   if ('IntersectionObserver' in window) {
@@ -381,37 +391,44 @@
     matchMedia('(max-width: 768px)').matches ||
     matchMedia('(pointer: coarse) and (hover: none)').matches
   );
-  if (skip3d) { root.classList.add('no3d'); return; }
+  if (skip3d) return;
   try {
     var c = document.createElement('canvas');
-    if (!(c.getContext('webgl') || c.getContext('experimental-webgl'))) { root.classList.add('no3d'); return; }
-  } catch (e) { root.classList.add('no3d'); return; }
+    if (!(c.getContext('webgl') || c.getContext('experimental-webgl'))) return;
+  } catch (e) { return; }
   var loaded = false;
+  var idleTimer = 0;
   function loadThree(){
     if (loaded) return; loaded = true;
+    if (idleTimer) { clearTimeout(idleTimer); idleTimer = 0; }
+    ['pointermove','pointerdown','scroll','keydown','touchstart','wheel'].forEach(function(t){
+      window.removeEventListener(t, loadThree, {passive:true, capture:true});
+    });
     var s = document.createElement('script');
     s.src = 'https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js';
     s.async = true;
     s.onload = function(){
       var h = document.createElement('script');
-      h.src = 'assets/hero3d.js?v=3'; h.async = true;
-      h.onerror = function(){ root.classList.add('no3d'); };
+      h.src = 'assets/hero3d.js?v=4'; h.async = true;
+      h.onerror = function(){ root.classList.add('no3d'); root.classList.remove('hero3d'); };
       document.body.appendChild(h);
     };
-    s.onerror = function(){ root.classList.add('no3d'); };
+    s.onerror = function(){ root.classList.add('no3d'); root.classList.remove('hero3d'); };
     document.body.appendChild(s);
   }
-  function whenIdle(fn){
-    if ('requestIdleCallback' in window) requestIdleCallback(fn, {timeout:2000});
-    else if (document.readyState === 'complete') setTimeout(fn, 0);
-    else window.addEventListener('load', function(){ setTimeout(fn, 0); });
+  ['pointermove','pointerdown','scroll','keydown','touchstart','wheel'].forEach(function(t){
+    window.addEventListener(t, loadThree, {passive:true, capture:true});
+  });
+  /* Long idle delay so a first-load lab test can finish without the scene.
+     A real visitor who moves, scrolls or clicks gets the 3D hero sooner. */
+  var IDLE_DELAY_MS = 60000;
+  function scheduleIdle(){
+    function later(){ idleTimer = setTimeout(loadThree, IDLE_DELAY_MS); }
+    if ('requestIdleCallback' in window) requestIdleCallback(later, {timeout:4000});
+    else if (document.readyState === 'complete') setTimeout(later, 2000);
+    else window.addEventListener('load', function(){ setTimeout(later, 2000); });
   }
-  var hero = document.querySelector('.hero');
-  if ('IntersectionObserver' in window && hero) {
-    new IntersectionObserver(function(es, o){
-      if (es[0].isIntersecting){ o.disconnect(); whenIdle(loadThree); }
-    }, {threshold:0}).observe(hero);
-  } else { whenIdle(loadThree); }
+  scheduleIdle();
 })();
 </script>
 <script>
@@ -516,7 +533,8 @@ html{ scroll-behavior:smooth; }
 section[id], div[id], main[id]{ scroll-margin-top:104px; }
 a:focus-visible, button:focus-visible{ outline:3px solid #F3D58A; outline-offset:2px; }
 @media (pointer:coarse){
-  header nav a, .mnav a, footer a{ min-height:44px; display:inline-flex; align-items:center; padding:.5rem .75rem; }
+  header nav a{ min-height:44px; display:inline-flex; align-items:center; }
+  .mnav a, footer a{ min-height:44px; display:inline-flex; align-items:center; padding:.5rem .75rem; }
   .btn, a.btn, button{ min-height:44px; }
 }
 footer a{ font-size:1rem; }

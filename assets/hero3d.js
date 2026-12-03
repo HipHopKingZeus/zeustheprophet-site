@@ -61,6 +61,11 @@
     root.classList.add('no3d');
     if (window.console) console.warn('3D hero disabled', err);
   }
+  function showHero3d(){
+    if (root.classList.contains('hero3d')) return;
+    root.classList.add('hero3d');
+    root.classList.remove('no3d');
+  }
   function build(tex){
     try { buildScene(tex); } catch (err) { fail(err); }
   }
@@ -70,7 +75,7 @@
 
     /* extruded logo: a stack of the same cut-out plane, darkening toward the back */
     logoGroup = new THREE.Group();
-    var N = mobile ? 10 : 16, step = 0.032, geo = new THREE.PlaneGeometry(LOGO_W, LOGO_H);
+    var N = 8, step = 0.04, geo = new THREE.PlaneGeometry(LOGO_W, LOGO_H);
     for (var i = N; i >= 0; i--){
       var t = i / N;
       var tint = i === 0 ? new THREE.Color(1,1,1) : col(THEME.shadeA).lerp(col(THEME.shadeB), t);
@@ -91,7 +96,7 @@
 
     /* storm clouds drifting behind the logo: big soft dark sprites, no rings anywhere */
     var cloudTex = soft(256, [[0,'rgba(26,52,88,.85)'],[.55,'rgba(16,34,60,.5)'],[1,'rgba(10,22,40,0)']]);
-    var CN = mobile ? 7 : 11;
+    var CN = mobile ? 5 : 6;
     for (var ci = 0; ci < CN; ci++){
       var cs = new THREE.Sprite(new THREE.SpriteMaterial({ map: cloudTex, depthWrite:false, transparent:true, opacity:.5 + Math.random()*.35 }));
       var cw = 5 + Math.random()*6;
@@ -102,7 +107,7 @@
     }
 
     /* floating wire shards */
-    var SC = mobile ? 7 : 15;
+    var SC = mobile ? 6 : 8;
     for (var s = 0; s < SC; s++){
       var sg = new THREE.EdgesGeometry(new THREE.OctahedronGeometry(0.1 + Math.random()*0.16));
       var sm = new THREE.LineSegments(sg, new THREE.LineBasicMaterial({color: col(THEME.shard), transparent:true, opacity:.35 + Math.random()*.4}));
@@ -115,7 +120,7 @@
     /* realistic storm lightning: a canvas plane behind the logo. Each
        strike is drawn fresh with fractal branched bolts, a white hot core
        and a soft blue white glow, then flickered like a real strike. */
-    var bc = document.createElement('canvas'); bc.width = 2048; bc.height = 1024;
+    var bc = document.createElement('canvas'); bc.width = 1024; bc.height = 512;
     boltCtx = bc.getContext('2d');
     boltTex = new THREE.CanvasTexture(bc); boltTex.encoding = THREE.sRGBEncoding;
     boltPlane = new THREE.Mesh(new THREE.PlaneGeometry(17, 8.5),
@@ -125,7 +130,7 @@
     scene.add(boltPlane);
 
     /* drifting particles (outside the tilt rig so they parallax separately) */
-    var PC = mobile ? 260 : 620;
+    var PC = mobile ? 180 : 280;
     var pos = new Float32Array(PC*3); partData = [];
     for (var p = 0; p < PC; p++){
       pos[p*3] = (Math.random()-.5)*16; pos[p*3+1] = (Math.random()-.5)*9; pos[p*3+2] = -4 + Math.random()*7;
@@ -174,24 +179,24 @@
   function boltGap(){ return Math.random() < .16 ? .4 + Math.random()*.9 : 3 + Math.random()*5.5; }
   function fireBolt(){
     if (!boltCtx) return;
-    var g = boltCtx, W = 2048, H = 1024;
+    var g = boltCtx, W = bc.width, H = bc.height;
     g.clearRect(0, 0, W, H);
     var sheet = Math.random() < .22;               /* cloud to cloud sheet flash */
     var x = W * (.06 + Math.random()*.88);
     var yEnd = sheet ? H*(.18 + Math.random()*.22) : H*(.6 + Math.random()*.3);
-    var main = genBolt(x, -40, x + (Math.random()-.5)*260, yEnd, 120, [[x, -40]]);
+    var main = genBolt(x, -40, x + (Math.random()-.5)*130, yEnd, 60, [[x, -40]]);
     /* a broad wash of light lifts the whole sky, the way a real strike
        caught on camera blows out the frame around the channel */
     var wash = g.createLinearGradient(0, 0, 0, H);
     wash.addColorStop(0, 'rgba(120,170,255,.16)'); wash.addColorStop(.55, 'rgba(90,140,255,.05)'); wash.addColorStop(1, 'rgba(90,140,255,0)');
     g.fillStyle = wash; g.fillRect(0, 0, W, H);
     /* localised light blooming inside the cloud around the strike */
-    var fg = g.createRadialGradient(x, 80, 0, x, 80, sheet ? 980 : 780);
+    var fg = g.createRadialGradient(x, 40, 0, x, 40, sheet ? 490 : 390);
     fg.addColorStop(0, 'rgba(165,205,255,.55)'); fg.addColorStop(.5, 'rgba(130,175,255,.18)'); fg.addColorStop(1, 'rgba(130,175,255,0)');
     g.fillStyle = fg; g.fillRect(0, 0, W, H);
     var paths = [{ pts: main, w: 1 }];
     if (Math.random() < .35){                      /* restrike echo down a near identical channel */
-      var ex = 9 + Math.random()*10;
+      var ex = 5 + Math.random()*5;
       paths.push({ pts: main.map(function(p){ return [p[0] + ex, p[1]]; }), w: .38 });
     }
     var nb = 3 + Math.floor(Math.random()*4);
@@ -199,23 +204,23 @@
       var idx = Math.floor(main.length * (.22 + Math.random()*.5));
       var p = main[Math.min(idx, main.length-1)];
       var side = Math.random() < .5 ? -1 : 1;
-      paths.push({ pts: genBolt(p[0], p[1], p[0] + side*(90 + Math.random()*300), p[1] + 170 + Math.random()*300, 56, [[p[0], p[1]]]), w: .5 });
+      paths.push({ pts: genBolt(p[0], p[1], p[0] + side*(45 + Math.random()*150), p[1] + 85 + Math.random()*150, 28, [[p[0], p[1]]]), w: .5 });
     }
     /* the faint stepped leader that feels its way down before the return stroke */
-    g.save(); g.setLineDash([16, 26]);
-    strokeBolt(main, 3, 'rgba(170,160,255,.13)', 0);
+    g.save(); g.setLineDash([8, 13]);
+    strokeBolt(main, 1.5, 'rgba(170,160,255,.13)', 0);
     g.restore();
     for (var i = 0; i < paths.length; i++){
       var P = paths[i], w = P.w;
-      strokeBolt(P.pts, 26*w, 'rgba(140,120,255,.07)', 40);   /* violet fringe */
-      strokeBolt(P.pts, 20*w, 'rgba(70,130,255,.10)', 34);    /* outer glow */
-      strokeBolt(P.pts, 9*w,  'rgba(120,180,255,.30)', 28);   /* blue white halo */
+      strokeBolt(P.pts, 13*w, 'rgba(140,120,255,.07)', 20);   /* violet fringe */
+      strokeBolt(P.pts, 10*w, 'rgba(70,130,255,.10)', 17);    /* outer glow */
+      strokeBolt(P.pts, 4.5*w,  'rgba(120,180,255,.30)', 14);   /* blue white halo */
       if (w < 1){
-        strokeTapered(P.pts, 4.5*w, 'rgba(190,220,255,.8)', 18);
-        strokeTapered(P.pts, 2.4*w, 'rgba(255,255,255,.95)', 10);
+        strokeTapered(P.pts, 2.3*w, 'rgba(190,220,255,.8)', 9);
+        strokeTapered(P.pts, 1.2*w, 'rgba(255,255,255,.95)', 5);
       } else {
-        strokeBolt(P.pts, 4*w,   'rgba(190,220,255,.8)', 18); /* inner channel */
-        strokeBolt(P.pts, 2.2*w, 'rgba(255,255,255,.98)', 10);/* white hot core */
+        strokeBolt(P.pts, 2*w,   'rgba(190,220,255,.8)', 9); /* inner channel */
+        strokeBolt(P.pts, 1.1*w, 'rgba(255,255,255,.98)', 5);/* white hot core */
       }
     }
     boltTex.needsUpdate = true;
@@ -245,7 +250,7 @@
   function layout(){
     if (!logoGroup) return;
     var w = host.clientWidth || 1, h = host.clientHeight || 1;
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, mobile ? 1.5 : 2));
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
     renderer.setSize(w, h, false);
     camera.aspect = w/h;
     camera.updateProjectionMatrix();
@@ -317,15 +322,21 @@
 
     renderer.render(scene, camera);
   }
+  var frameMs = 1000 / 30, lastFrame = 0;
   function loop(now){
     raf = requestAnimationFrame(loop);
-    try { draw((now - t0)/1000); } catch (err) { fail(err); }
+    if (now - lastFrame < frameMs) return;
+    lastFrame = now;
+    try {
+      draw((now - t0)/1000);
+      showHero3d();
+    } catch (err) { fail(err); }
   }
   function start(){
     if (!ready) return;
-    if (reduce){ draw(0); return; }
+    if (reduce){ try { draw(0); showHero3d(); } catch (err) { fail(err); } return; }
     if (running || !inView || document.hidden) return;
-    running = true; raf = requestAnimationFrame(loop);
+    running = true; lastFrame = 0; raf = requestAnimationFrame(loop);
   }
   function stop(){ running = false; cancelAnimationFrame(raf); }
 
