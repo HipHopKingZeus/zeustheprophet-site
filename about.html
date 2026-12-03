@@ -9,8 +9,8 @@
 <meta name="author" content="Zaher Neket">
 <link rel="canonical" href="https://zeustheprophet.com/about">
 <link rel="alternate" hreflang="en-AU" href="https://zeustheprophet.com/about">
-<link rel="manifest" href="manifest.json">
-<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="alternate" hreflang="x-default" href="https://zeustheprophet.com/about">
+<meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="theme-color" content="#05070d">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Zeus The Prophet">
@@ -18,18 +18,21 @@
 <meta property="og:title" content="About Zeus The Prophet | Lebanese Australian Hip Hop Artist">
 <meta property="og:description" content="Discover the story of Zaher Neket, known as Zeus The Prophet, and his journey through hip hop, faith, creativity, conscious lyricism and independent music.">
 <meta property="og:url" content="https://zeustheprophet.com/about">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="robots" content="index, follow">
-<meta property="og:image" content="https://zeustheprophet.com/assets/og-zeus.jpg">
+<meta property="og:image" content="https://zeustheprophet.com/assets/og-zeus-the-prophet.jpg">
+<meta property="og:image:secure_url" content="https://zeustheprophet.com/assets/og-zeus-the-prophet.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:type" content="image/jpeg">
-<meta property="og:image:alt" content="Zeus The Prophet logo, a blue lightning Z, on black">
+<meta property="og:image:alt" content="Zeus The Prophet blue lightning Z logo with the words Zeus The Prophet, Melbourne conscious hip hop">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="About Zeus The Prophet | Lebanese Australian Hip Hop Artist">
 <meta name="twitter:description" content="Discover the story of Zaher Neket, known as Zeus The Prophet, and his journey through hip hop, faith, creativity, conscious lyricism and independent music.">
-<meta name="twitter:image" content="https://zeustheprophet.com/assets/og-zeus.jpg">
-<meta name="twitter:image:alt" content="Zeus The Prophet logo, a blue lightning Z, on black">
-<link rel="icon" type="image/png" href="assets/favicon.png">
+<meta name="twitter:image" content="https://zeustheprophet.com/assets/og-zeus-the-prophet.jpg">
+<meta name="twitter:image:alt" content="Zeus The Prophet blue lightning Z logo with the words Zeus The Prophet, Melbourne conscious hip hop">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.json">
 <link rel="preload" as="image" href="assets/logo-mark.webp" type="image/webp" fetchpriority="high">
 <link rel="stylesheet" href="assets/style.css?v=6">
 <script>document.documentElement.classList.add('js');</script>
@@ -44,12 +47,19 @@
       "name": "Zeus The Prophet",
       "alternateName": "Zaher Neket",
       "url": "https://zeustheprophet.com/",
-      "logo": "https://zeustheprophet.com/assets/logo.webp",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://zeustheprophet.com/assets/logo.webp",
+        "width": 651,
+        "height": 1100
+      },
+      "image": "https://zeustheprophet.com/assets/og-zeus-the-prophet.jpg",
       "sameAs": [
         "https://open.spotify.com/artist/5orsEGpptFpSh7wBzyQkyI",
         "https://music.apple.com/au/artist/zeus-the-prophet/1573601282",
         "https://www.youtube.com/@zeustheprophet",
         "https://www.youtube.com/@thezeuspodcastnetwork",
+        "https://www.instagram.com/zeustheprophet/",
         "https://www.instagram.com/theofficialzeuspodcast/",
         "https://www.instagram.com/theprophetscircle/",
         "https://iqualityonline.com/"
@@ -60,8 +70,55 @@
       "@id": "https://zeustheprophet.com/#website",
       "url": "https://zeustheprophet.com/",
       "name": "Zeus The Prophet",
+      "description": "The official website of Zeus The Prophet, Melbourne conscious hip hop artist and host of The Zeus Podcast.",
       "inLanguage": "en-AU",
-      "publisher": { "@id": "https://zeustheprophet.com/#organisation" }
+      "publisher": {
+        "@id": "https://zeustheprophet.com/#organisation"
+      }
+    },
+    {
+      "@type": "AboutPage",
+      "@id": "https://zeustheprophet.com/about#webpage",
+      "url": "https://zeustheprophet.com/about",
+      "name": "About Zeus The Prophet | Lebanese Australian Hip Hop Artist",
+      "description": "Discover the story of Zaher Neket, known as Zeus The Prophet, and his journey through hip hop, faith, creativity, conscious lyricism and independent music.",
+      "inLanguage": "en-AU",
+      "isPartOf": {
+        "@id": "https://zeustheprophet.com/#website"
+      },
+      "primaryImageOfPage": {
+        "@type": "ImageObject",
+        "url": "https://zeustheprophet.com/assets/og-zeus-the-prophet.jpg",
+        "width": 1200,
+        "height": 630
+      },
+      "breadcrumb": {
+        "@id": "https://zeustheprophet.com/about#breadcrumb"
+      },
+      "about": {
+        "@id": "https://zeustheprophet.com/#zaher"
+      },
+      "mainEntity": {
+        "@id": "https://zeustheprophet.com/#zaher"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://zeustheprophet.com/about#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://zeustheprophet.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "About",
+          "item": "https://zeustheprophet.com/about"
+        }
+      ]
     },
     {
       "@type": "Person",
@@ -69,30 +126,94 @@
       "name": "Zaher Neket",
       "alternateName": "Zeus The Prophet",
       "jobTitle": "Hip hop artist, author and podcast host",
-      "url": "https://zeustheprophet.com/",
-      "image": "https://zeustheprophet.com/assets/og-image.jpg",
+      "description": "Zaher Neket, known as Zeus The Prophet, is a Lebanese Australian conscious hip hop artist, born in Beirut and based in Melbourne, and the host of The Zeus Podcast.",
+      "url": "https://zeustheprophet.com/about",
+      "mainEntityOfPage": "https://zeustheprophet.com/about",
+      "image": "https://zeustheprophet.com/assets/og-zeus-the-prophet.jpg",
+      "birthPlace": {
+        "@type": "Place",
+        "name": "Beirut, Lebanon"
+      },
+      "homeLocation": {
+        "@type": "Place",
+        "name": "Melbourne, Victoria, Australia"
+      },
       "sameAs": [
         "https://open.spotify.com/artist/5orsEGpptFpSh7wBzyQkyI",
         "https://music.apple.com/au/artist/zeus-the-prophet/1573601282",
         "https://www.youtube.com/@zeustheprophet",
+        "https://www.youtube.com/@thezeuspodcastnetwork",
+        "https://www.instagram.com/zeustheprophet/",
         "https://www.instagram.com/theofficialzeuspodcast/",
         "https://www.instagram.com/theprophetscircle/",
-        "https://www.youtube.com/@thezeuspodcastnetwork"
+        "https://iqualityonline.com/"
       ]
+    },
+    {
+      "@type": "MusicGroup",
+      "@id": "https://zeustheprophet.com/#musicgroup",
+      "name": "Zeus The Prophet",
+      "alternateName": "Zaher Neket",
+      "genre": [
+        "Conscious hip hop",
+        "Golden era hip hop"
+      ],
+      "foundingLocation": {
+        "@type": "Place",
+        "name": "Melbourne, Australia"
+      },
+      "url": "https://zeustheprophet.com/",
+      "image": "https://zeustheprophet.com/assets/og-zeus-the-prophet.jpg",
+      "description": "Zeus The Prophet is the Melbourne conscious hip hop artist name of Zaher Neket.",
+      "member": {
+        "@id": "https://zeustheprophet.com/#zaher"
+      },
+      "sameAs": [
+        "https://open.spotify.com/artist/5orsEGpptFpSh7wBzyQkyI",
+        "https://music.apple.com/au/artist/zeus-the-prophet/1573601282",
+        "https://www.youtube.com/@zeustheprophet",
+        "https://www.instagram.com/zeustheprophet/"
+      ],
+      "album": {
+        "@id": "https://zeustheprophet.com/music#ep"
+      }
     },
     {
       "@type": "PodcastSeries",
       "@id": "https://zeustheprophet.com/podcast#podcast",
       "name": "The Zeus Podcast",
-      "description": "Real conversations with artists, thinkers and entrepreneurs, hosted by Zeus The Prophet in Melbourne. 31 episodes and counting, long form, from the heart, out of Melbourne.",
-      "url": "https://zeustheprophet.com/about",
+      "description": "Real conversations with artists, thinkers and entrepreneurs, hosted by Zeus The Prophet in Melbourne. 32 episodes to hear.",
+      "url": "https://zeustheprophet.com/podcast",
       "inLanguage": "en-AU",
-      "author": { "@id": "https://zeustheprophet.com/#zaher" },
-      "image": "https://zeustheprophet.com/assets/og-zeus.jpg",
+      "author": {
+        "@id": "https://zeustheprophet.com/#zaher"
+      },
+      "creator": {
+        "@id": "https://zeustheprophet.com/#zaher"
+      },
+      "image": "https://zeustheprophet.com/assets/zeus-podcast-1024.jpg",
       "sameAs": [
         "https://open.spotify.com/show/2GhCPrS6n4L3o1JjZVriK3",
         "https://podcasts.apple.com/au/podcast/the-zeus-podcast/id1870829275",
-        "https://www.youtube.com/@thezeuspodcastnetwork"
+        "https://www.youtube.com/@thezeuspodcastnetwork",
+        "https://www.instagram.com/theofficialzeuspodcast/"
+      ]
+    },
+    {
+      "@type": "MusicAlbum",
+      "@id": "https://zeustheprophet.com/music#ep",
+      "name": "The Rise of the Prophet",
+      "albumReleaseType": "https://schema.org/EPRelease",
+      "byArtist": {
+        "@id": "https://zeustheprophet.com/#musicgroup"
+      },
+      "numTracks": 10,
+      "datePublished": "2026-04-04",
+      "image": "https://zeustheprophet.com/assets/rise-of-the-prophet-cover.jpg",
+      "url": "https://zeustheprophet.com/music",
+      "sameAs": [
+        "https://open.spotify.com/album/1mZxUo0ZcYoWHd3pQpCNiK",
+        "https://music.apple.com/au/album/the-rise-of-the-prophet/1889266745"
       ]
     }
   ]
@@ -100,34 +221,34 @@
 </script>
 </head>
 <body>
-<a class="skip-link" href="#top">Skip to main content</a>
+<a class="skip-link" href="#main">Skip to main content</a>
 <header class="nav">
   <div class="wrap">
-    <a class="brand" href="index.html"><img class="mark" src="assets/logo-mark.webp" width="26" height="40" alt=""><span>Zeus The Prophet</span></a>
+    <a class="brand" href="/"><img class="mark" src="assets/logo-mark.webp" width="26" height="40" alt=""><span>Zeus The Prophet</span></a>
     <nav class="nav-links" aria-label="Main">
-      <a href="index.html#music">Music</a>
-      <a href="music.html">All Tracks</a>
+      <a href="/#music">Music</a>
+      <a href="/music">All Tracks</a>
       <a href="/podcast">Podcast</a>
-      <a href="press-kit.html">Press Kit</a>
-      <a href="about.html">About</a>
+      <a href="/press-kit">Press Kit</a>
+      <a href="/about">About</a>
       <a href="https://iqualityonline.com/">Shop</a>
       <a href="https://www.instagram.com/theprophetscircle/" target="_blank" rel="noopener">The Prophet's Circle</a>
-      <a href="index.html#membership">The Circle</a>
-      <a class="btn" href="index.html#music"><span class="lg">Hear the music</span><span class="sm">Music</span></a>
+      <a href="/#membership">The Circle</a>
+      <a class="btn" href="/#music"><span class="lg">Hear the music</span><span class="sm">Music</span></a>
     </nav>
     <button class="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mnav"><span></span><span></span><span></span></button>
   </div>
   <div class="mnav" id="mnav" hidden>
     <div class="wrap">
-      <a href="index.html#music">Music</a>
-      <a href="music.html">All Tracks</a>
+      <a href="/#music">Music</a>
+      <a href="/music">All Tracks</a>
       <a href="/podcast">The Zeus Podcast</a>
-      <a href="press-kit.html">Press Kit</a>
-      <a href="about.html">About</a>
+      <a href="/press-kit">Press Kit</a>
+      <a href="/about">About</a>
       <a href="https://iqualityonline.com/">Shop</a>
-      <a href="links.html">All links</a>
+      <a href="/links">All links</a>
       <a href="https://www.instagram.com/theprophetscircle/" target="_blank" rel="noopener">The Prophet's Circle</a>
-      <a href="index.html#membership">The Circle</a>
+      <a href="/#membership">The Circle</a>
     </div>
   </div>
 </header>
@@ -143,17 +264,17 @@
   <div class="wrap">
     <div>&copy; 2026 Zeus The Prophet. Melbourne, Australia.</div>
     <div class="fl">
-      <a href="index.html#music">Music</a>
-      <a href="music.html">All Tracks</a>
-      <a href="press-kit.html">Press Kit</a>
+      <a href="/#music">Music</a>
+      <a href="/music">All Tracks</a>
+      <a href="/press-kit">Press Kit</a>
       <a href="/podcast">The Zeus Podcast</a>
-      <a href="links.html">All links</a>
+      <a href="/links">All links</a>
       <a href="https://www.instagram.com/theprophetscircle/" target="_blank" rel="noopener">The Prophet's Circle</a>
-      <a href="index.html#membership">The Circle</a>
+      <a href="/#membership">The Circle</a>
       <a href="https://iqualityonline.com/" target="_blank" rel="noopener">Books and guides</a>
       <a href="https://open.spotify.com/artist/5orsEGpptFpSh7wBzyQkyI" target="_blank" rel="noopener">Spotify</a>
       <a href="https://www.youtube.com/@thezeuspodcastnetwork" target="_blank" rel="noopener">YouTube</a>
-      <a href="https://www.instagram.com/theofficialzeuspodcast/" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://www.instagram.com/theofficialzeuspodcast/" target="_blank" rel="noopener" aria-label="The Zeus Podcast on Instagram">Instagram</a>
     </div>
   </div>
 </footer>

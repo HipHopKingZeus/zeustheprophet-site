@@ -1,1 +1,24 @@
-{"background_color":"#071E1B","description":"Zeus The Prophet - The Rise of the Prophet EP, The Zeus Podcast, and more.","display":"standalone","icons":[{"sizes":"192x192","src":"assets/icon-192.png","type":"image/png"},{"sizes":"512x512","src":"assets/icon-512.png","type":"image/png"}],"name":"Zeus The Prophet","scope":"/","short_name":"Zeus","start_url":"/","theme_color":"#071E1B"}
+{
+  "background_color": "#071E1B",
+  "description": "Zeus The Prophet - The Rise of the Prophet EP, The Zeus Podcast, and more.",
+  "display": "standalone",
+  "icons": [
+    {
+      "sizes": "192x192",
+      "src": "/assets/icon-192.png",
+      "type": "image/png"
+    },
+    {
+      "sizes": "512x512",
+      "src": "/assets/icon-512.png",
+      "type": "image/png"
+    }
+  ],
+  "name": "Zeus The Prophet",
+  "scope": "/",
+  "short_name": "Zeus",
+  "start_url": "/",
+  "theme_color": "#071E1B",
+  "lang": "en-AU",
+  "id": "/"
+}
