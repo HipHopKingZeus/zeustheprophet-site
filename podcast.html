@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>The Zeus Podcast | Real Conversations with Zeus The Prophet</title>
-<meta name="description" content="Explore real conversations with artists, thinkers and entrepreneurs on The Zeus Podcast, hosted by Zeus The Prophet in Melbourne. 32 episodes to hear.">
+<meta name="description" content="Explore real conversations with artists, thinkers and entrepreneurs on The Zeus Podcast, hosted by Zeus The Prophet in Melbourne. 31 episodes to hear.">
 <meta name="author" content="Zaher Neket">
 <link rel="canonical" href="https://zeustheprophet.com/podcast">
 <link rel="alternate" hreflang="en-AU" href="https://zeustheprophet.com/podcast">
@@ -16,7 +16,7 @@
 <meta property="og:site_name" content="Zeus The Prophet">
 <meta property="og:locale" content="en_AU">
 <meta property="og:title" content="The Zeus Podcast | Real Conversations with Zeus The Prophet">
-<meta property="og:description" content="Explore real conversations with artists, thinkers and entrepreneurs on The Zeus Podcast, hosted by Zeus The Prophet in Melbourne. 32 episodes to hear.">
+<meta property="og:description" content="Explore real conversations with artists, thinkers and entrepreneurs on The Zeus Podcast, hosted by Zeus The Prophet in Melbourne. 31 episodes to hear.">
 <meta property="og:url" content="https://zeustheprophet.com/podcast">
 <meta property="og:image" content="https://zeustheprophet.com/assets/og-podcast.jpg">
 <meta property="og:image:secure_url" content="https://zeustheprophet.com/assets/og-podcast.jpg">
@@ -26,7 +26,7 @@
 <meta property="og:image:alt" content="The Zeus Podcast cover, a winged golden lion, with the text Real conversations with artists, thinkers and entrepreneurs">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="The Zeus Podcast | Real Conversations with Zeus The Prophet">
-<meta name="twitter:description" content="Explore real conversations with artists, thinkers and entrepreneurs on The Zeus Podcast, hosted by Zeus The Prophet in Melbourne. 32 episodes to hear.">
+<meta name="twitter:description" content="Explore real conversations with artists, thinkers and entrepreneurs on The Zeus Podcast, hosted by Zeus The Prophet in Melbourne. 31 episodes to hear.">
 <meta name="twitter:image" content="https://zeustheprophet.com/assets/og-podcast.jpg">
 <meta name="twitter:image:alt" content="The Zeus Podcast cover, a winged golden lion, with the text Real conversations with artists, thinkers and entrepreneurs">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
@@ -35,7 +35,7 @@
 <link rel="manifest" href="/manifest.json">
 <link rel="preload" as="image" href="assets/logo-mark.webp" type="image/webp" fetchpriority="high">
 <link rel="preload" as="image" href="assets/logo-480.webp" type="image/webp" fetchpriority="high">
-<link rel="stylesheet" href="assets/style.css?v=6">
+<link rel="stylesheet" href="assets/style.css?v=9">
 <script>document.documentElement.classList.add('js');</script>
 <style>.skip-link{position:absolute;left:16px;top:-70px;z-index:100;padding:12px 18px;border-radius:999px;background:#14a0ff;color:#fff;font-weight:700;font-size:16px;text-decoration:none;transition:top .2s ease}.skip-link:focus{top:12px;outline:2px solid #8cc8ff;outline-offset:3px}</style>
 <script type="application/ld+json">
@@ -82,7 +82,7 @@
       "@id": "https://zeustheprophet.com/podcast#webpage",
       "url": "https://zeustheprophet.com/podcast",
       "name": "The Zeus Podcast | Real Conversations with Zeus The Prophet",
-      "description": "Explore real conversations with artists, thinkers and entrepreneurs on The Zeus Podcast, hosted by Zeus The Prophet in Melbourne. 32 episodes to hear.",
+      "description": "Explore real conversations with artists, thinkers and entrepreneurs on The Zeus Podcast, hosted by Zeus The Prophet in Melbourne. 31 episodes to hear.",
       "inLanguage": "en-AU",
       "isPartOf": {
         "@id": "https://zeustheprophet.com/#website"
@@ -154,7 +154,7 @@
       "@type": "PodcastSeries",
       "@id": "https://zeustheprophet.com/podcast#podcast",
       "name": "The Zeus Podcast",
-      "description": "Real conversations with artists, thinkers and entrepreneurs, hosted by Zeus The Prophet in Melbourne. 32 episodes to hear.",
+      "description": "Real conversations with artists, thinkers and entrepreneurs, hosted by Zeus The Prophet in Melbourne. 31 episodes to hear.",
       "url": "https://zeustheprophet.com/podcast",
       "inLanguage": "en-AU",
       "author": {
@@ -272,7 +272,7 @@
         <p class="sub">Every guest brings a story. Zeus brings the questions that get to the heart of it.</p>
       </div>
       <div class="stats reveal">
-        <div class="stat"><b>32</b><span>Episodes and counting</span></div>
+        <div class="stat"><b>31</b><span>Episodes and counting</span></div>
         <div class="stat"><b>Global</b><span>Guests from Melbourne to the world</span></div>
         <div class="stat"><b>Listed</b><span>Great Australian Pods directory</span></div>
       </div>
@@ -296,7 +296,7 @@
       <div class="reveal">
         <span class="eyebrow">Past guests</span>
         <h2>Voices that sat with Zeus</h2>
-        <p class="sub">Real people, real stories, across 32 episodes. A few of the chairs that have been filled:</p>
+        <p class="sub">Real people, real stories, across 31 episodes. A few of the chairs that have been filled:</p>
       </div>
       <div class="pillars reveal">
         <div class="pillar"><h3>Elf Tranzporter</h3><p>Episode 5, The Foundations of Hip Hop in Australia. Zaher's mentor in the game, on where Australian hip hop began.</p></div>
@@ -371,6 +371,23 @@
 })();
 </script>
 
+<script>
+/* Reveal on scroll. These pages had .reveal blocks but no observer,
+   so the blocks stayed dimmed. Blocks rise slightly as they enter view.
+   Disabled under reduced motion, and everything is shown straight away
+   if IntersectionObserver is unavailable. */
+(function(){
+  var els=document.querySelectorAll('.reveal');
+  if(!els.length) return;
+  function show(el){ el.classList.add('in'); }
+  var reduced=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(reduced||!('IntersectionObserver' in window)){ els.forEach(show); return; }
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(e){ if(e.isIntersecting){ show(e.target); io.unobserve(e.target); } });
+  }, {threshold:.12, rootMargin:'0px 0px 8% 0px'});
+  els.forEach(function(el){ io.observe(el); });
+})();
+</script>
 <style>
 #backToTopBtn{
   position:fixed; right:18px; bottom:22px; z-index:999;

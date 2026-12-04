@@ -33,7 +33,7 @@
 <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
 <link rel="manifest" href="/manifest.json">
 <link rel="preload" as="image" href="assets/logo-mark.webp" type="image/webp" fetchpriority="high">
-<link rel="stylesheet" href="assets/style.css?v=7">
+<link rel="stylesheet" href="assets/style.css?v=9">
 <script>document.documentElement.classList.add('js');</script>
 <style>.skip-link{position:absolute;left:16px;top:-70px;z-index:100;padding:12px 18px;border-radius:999px;background:#14a0ff;color:#fff;font-weight:700;font-size:16px;text-decoration:none;transition:top .2s ease}.skip-link:focus{top:12px;outline:2px solid #8cc8ff;outline-offset:3px}</style>
 <script type="application/ld+json">
@@ -592,6 +592,23 @@
 })();
 </script>
 
+<script>
+/* Reveal on scroll. These pages had .reveal blocks but no observer,
+   so the blocks stayed dimmed. Blocks rise slightly as they enter view.
+   Disabled under reduced motion, and everything is shown straight away
+   if IntersectionObserver is unavailable. */
+(function(){
+  var els=document.querySelectorAll('.reveal');
+  if(!els.length) return;
+  function show(el){ el.classList.add('in'); }
+  var reduced=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(reduced||!('IntersectionObserver' in window)){ els.forEach(show); return; }
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(e){ if(e.isIntersecting){ show(e.target); io.unobserve(e.target); } });
+  }, {threshold:.12, rootMargin:'0px 0px 8% 0px'});
+  els.forEach(function(el){ io.observe(el); });
+})();
+</script>
 <style>
 #backToTopBtn{
   position:fixed; right:18px; bottom:22px; z-index:999;

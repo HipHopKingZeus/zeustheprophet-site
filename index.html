@@ -36,7 +36,7 @@
 <link rel="preload" as="image" href="assets/logo-mark.webp" type="image/webp" fetchpriority="high">
 <link rel="preload" as="image" href="assets/logo-480.webp" type="image/webp" fetchpriority="high">
 <link rel="preconnect" href="https://cdnjs.cloudflare.com">
-<link rel="stylesheet" href="assets/style.css?v=8">
+<link rel="stylesheet" href="assets/style.css?v=9">
 <script>document.documentElement.classList.add('js','no3d');</script>
 <style>.skip-link{position:absolute;left:16px;top:-70px;z-index:100;padding:12px 18px;border-radius:999px;background:#14a0ff;color:#fff;font-weight:700;font-size:16px;text-decoration:none;transition:top .2s ease}.skip-link:focus{top:12px;outline:2px solid #8cc8ff;outline-offset:3px}
 /* Keep the fallback Z contained even if a cached stylesheet omits the image rules. */
@@ -188,7 +188,7 @@
       "@type": "PodcastSeries",
       "@id": "https://zeustheprophet.com/podcast#podcast",
       "name": "The Zeus Podcast",
-      "description": "Real conversations with artists, thinkers and entrepreneurs, hosted by Zeus The Prophet in Melbourne. 32 episodes to hear.",
+      "description": "Real conversations with artists, thinkers and entrepreneurs, hosted by Zeus The Prophet in Melbourne. 31 episodes to hear.",
       "url": "https://zeustheprophet.com/podcast",
       "inLanguage": "en-AU",
       "author": {
@@ -266,7 +266,7 @@
     <div class="wrap reveal" style="display:flex;flex-wrap:wrap;gap:1.4rem 3rem;justify-content:center;text-align:center">
       <div><div style="font-family:'Cinzel',serif;font-weight:900;font-size:1.9rem;color:#F3D58A;line-height:1;">21+</div><div style="margin-top:.4rem;font-size:.95rem;">years in Australian hip hop</div></div>
       <div><div style="font-family:'Cinzel',serif;font-weight:900;font-size:1.9rem;color:#F3D58A;line-height:1;">10</div><div style="margin-top:.4rem;font-size:.95rem;">tracks on The Rise of the Prophet EP</div></div>
-      <div><div style="font-family:'Cinzel',serif;font-weight:900;font-size:1.9rem;color:#F3D58A;line-height:1;">32</div><div style="margin-top:.4rem;font-size:.95rem;">episodes of The Zeus Podcast</div></div>
+      <div><div style="font-family:'Cinzel',serif;font-weight:900;font-size:1.9rem;color:#F3D58A;line-height:1;">31</div><div style="margin-top:.4rem;font-size:.95rem;">episodes of The Zeus Podcast</div></div>
       <div><div style="font-family:'Cinzel',serif;font-weight:900;font-size:1.9rem;color:#F3D58A;line-height:1;">59,050</div><div style="margin-top:.4rem;font-size:.95rem;">views in 7 days on the podcast Instagram</div></div>
       <div><div style="font-family:'Cinzel',serif;font-weight:900;font-size:1.9rem;color:#F3D58A;line-height:1;">4,619</div><div style="margin-top:.4rem;font-size:.95rem;">followers on Facebook</div></div>
     </div>
@@ -413,7 +413,7 @@
       <div class="in reveal">
         <span class="eyebrow">The Zeus Podcast</span>
         <h2>Real conversations with artists, thinkers and entrepreneurs</h2>
-        <p class="sub">Hosted by Zeus The Prophet in Melbourne. 32 episodes deep, with guests like Elf Tranzporter, Supa Cuzz, NJE, Ashleigh Watson and Jenine Daubney.</p>
+        <p class="sub">Hosted by Zeus The Prophet in Melbourne. 31 episodes deep, with guests like Elf Tranzporter, Supa Cuzz, NJE, Ashleigh Watson and Jenine Daubney.</p>
         <div class="cta">
           <a class="btn" href="/podcast"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Enter the podcast</a>
           <a class="btn ghost" href="https://www.youtube.com/@thezeuspodcastnetwork" target="_blank" rel="noopener">Watch on YouTube</a>
@@ -462,12 +462,14 @@
   root.classList.add('no3d');
   var els = document.querySelectorAll('.reveal');
   function show(el){ el.classList.add('in'); }
-  if ('IntersectionObserver' in window) {
+  var reduced = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduced || !('IntersectionObserver' in window)) { els.forEach(show); }
+  else {
     var rio = new IntersectionObserver(function(es){
       es.forEach(function(e){ if (e.isIntersecting){ show(e.target); rio.unobserve(e.target); } });
     }, {threshold:.15});
     els.forEach(function(el){ rio.observe(el); });
-  } else { els.forEach(show); }
+  }
   var skip3d = window.matchMedia && (
     matchMedia('(prefers-reduced-motion: reduce)').matches ||
     matchMedia('(max-width: 768px)').matches ||
