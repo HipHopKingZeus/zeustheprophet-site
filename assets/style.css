@@ -371,3 +371,11 @@ html.js .reveal.in{opacity:1;transform:none}
 .tracks-note{margin-top:16px;color:var(--muted);font-size:14px}
 @media (max-width:760px){.track-list{grid-template-columns:minmax(0,1fr)}}
 @media (prefers-reduced-motion:reduce){.album-cover,.track{transition:none}}
+
+/* In-page track player (Dec 2026): rows are buttons that open the track player in place */
+button.track{width:100%;font:inherit;color:inherit;text-align:left;cursor:pointer;-webkit-appearance:none;appearance:none}
+button.track:focus-visible{outline:3px solid #F3D58A;outline-offset:2px}
+.track.playing{border-color:rgba(var(--rgb-soft),.7);box-shadow:0 16px 36px rgba(var(--rgb-accent),.22)}
+.track.playing .t-play svg{margin-left:0}
+.track-embed{margin-top:10px}
+.track-embed iframe{width:100%;border:0;border-radius:12px;display:block;background:#111}
