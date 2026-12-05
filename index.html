@@ -390,6 +390,21 @@
         <span class="eyebrow">Community on Instagram</span>
         <h2 class="name">The Prophet's Circle</h2>
         <p>A circle of growth for men and women grounded in truth, discipline, faith, and elevation. Built on purpose. Guided by God.</p>
+
+        <form id="circle-waitlist" class="waitlist-form" action="https://formsubmit.co/admin@iqualityonline.com" method="POST">
+          <p class="waitlist-line">Join the waitlist and be the first to know the moment the doors open. The Circle is free, always. No charge, no catch, just family.</p>
+          <div class="waitlist-fields">
+            <label class="waitlist-field"><span>First name</span><input type="text" name="name" autocomplete="given-name" placeholder="Your first name" required></label>
+            <label class="waitlist-field"><span>Email address</span><input type="email" name="email" autocomplete="email" placeholder="Your email address" required></label>
+            <button type="submit" class="btn waitlist-btn">Join the waitlist</button>
+          </div>
+          <input type="text" name="_honey" class="waitlist-honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <input type="hidden" name="_subject" value="New Prophet's Circle waitlist signup from zeustheprophet.com">
+          <input type="hidden" name="_template" value="table">
+          <input type="hidden" name="_next" value="https://zeustheprophet.com/#circle">
+          <p class="waitlist-note">We will only ever email you about The Prophet's Circle. No spam, ever.</p>
+          <p class="waitlist-msg" id="circle-waitlist-msg" role="status" aria-live="polite"></p>
+        </form>
         <div class="cta">
           <a class="btn" href="https://www.instagram.com/theprophetscircle/" target="_blank" rel="noopener">Join on Instagram</a>
           <a class="btn ghost" href="https://i-quality-online-shop.fourthwall.com" target="_blank" rel="noopener">Wear the Message</a>
@@ -623,6 +638,56 @@ a:focus-visible, button:focus-visible{ outline:3px solid #F3D58A; outline-offset
 }
 footer a{ font-size:1rem; }
 </style>
+<script>
+(function(){
+  var form = document.getElementById('circle-waitlist');
+  if(!form) return;
+  var msg = document.getElementById('circle-waitlist-msg');
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var btn = form.querySelector('button[type="submit"]');
+    var name = form.querySelector('input[name="name"]').value.trim();
+    var email = form.querySelector('input[name="email"]').value.trim();
+    msg.className = 'waitlist-msg';
+    msg.textContent = '';
+    if(!name || !email){
+      msg.className = 'waitlist-msg err';
+      msg.textContent = 'Please add your first name and your email address, then try again.';
+      return;
+    }
+    if(form.querySelector('input[name="_honey"]').value){ return; }
+    btn.disabled = true;
+    btn.textContent = 'Joining...';
+    fetch('https://formsubmit.co/ajax/admin@iqualityonline.com', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify({
+        name: name,
+        email: email,
+        _subject: "New Prophet's Circle waitlist signup from zeustheprophet.com",
+        _template: 'table',
+        _captcha: 'false'
+      })
+    }).then(function(r){ return r.json().catch(function(){ return {}; }); })
+    .then(function(data){
+      if(data && (data.success === true || data.success === 'true')){
+        form.reset();
+        msg.className = 'waitlist-msg ok';
+        msg.textContent = 'You are on the list, family. Welcome to The Prophet\u2019s Circle waitlist. You will be the first to know when the doors open.';
+      } else {
+        msg.className = 'waitlist-msg err';
+        msg.textContent = 'Something went wrong just now. Please try again, or email admin@iqualityonline.com and we will add you by hand.';
+      }
+    }).catch(function(){
+      msg.className = 'waitlist-msg err';
+      msg.textContent = 'Something went wrong just now. Please try again, or email admin@iqualityonline.com and we will add you by hand.';
+    }).finally(function(){
+      btn.disabled = false;
+      btn.textContent = 'Join the waitlist';
+    });
+  });
+})();
+</script>
 <script data-goatcounter="https://zeustheprophet.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>

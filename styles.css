@@ -213,3 +213,20 @@ a { color: var(--sun); }
   .footer-inner { flex-direction: column; }
 }
 @media (prefers-reduced-motion: reduce) { .rays, .halo, .ring-2 { animation: none; } html { scroll-behavior: auto; } }
+
+/* ---------- Prophet's Circle waitlist form ---------- */
+.waitlist-form { margin: 1.4rem 0 .4rem; max-width: 560px; }
+.waitlist-line { color: var(--text); font-weight: 600; margin: 0 0 1rem; }
+.waitlist-fields { display: flex; gap: .8rem; flex-wrap: wrap; align-items: flex-end; }
+.waitlist-field { display: flex; flex-direction: column; gap: .4rem; flex: 1 1 190px; }
+.waitlist-field span { font: 700 .78rem/1 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+.waitlist-field input { width: 100%; font: inherit; color: var(--text); background: rgba(4, 17, 15, .6); border: 1px solid var(--line); border-radius: 12px; padding: .85rem 1rem; min-height: 44px; }
+.waitlist-field input::placeholder { color: var(--muted); }
+.waitlist-field input:focus { border-color: var(--sun); outline: none; }
+.waitlist-btn { background: #0285ED; color: #fff; border-color: #0163B8; }
+.waitlist-btn:hover { background: #0a93ff; }
+.waitlist-honey { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.waitlist-note { color: var(--muted); font-size: .85rem; margin: .8rem 0 0; }
+.waitlist-msg { margin: .8rem 0 0; font-weight: 700; display: none; }
+.waitlist-msg.ok { display: block; color: var(--sun); }
+.waitlist-msg.err { display: block; color: #ff8f8f; }
