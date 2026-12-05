@@ -379,3 +379,17 @@ button.track:focus-visible{outline:3px solid #F3D58A;outline-offset:2px}
 .track.playing .t-play svg{margin-left:0}
 .track-embed{margin-top:10px}
 .track-embed iframe{width:100%;border:0;border-radius:12px;display:block;background:#111}
+
+/* ---------- button symmetry (Dec 2026) ---------- */
+.btn{text-align:center}
+.cta{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:18px;align-items:stretch}
+.cta .btn{width:100%;justify-content:center;text-align:center}
+.hero .cta{gap:18px}
+.listen{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:18px;align-items:stretch}
+.listen .btn{width:100%;justify-content:center;text-align:center}
+.waitlist-fields{display:flex;gap:14px;flex-wrap:wrap;align-items:flex-end}
+.waitlist-field{display:flex;flex-direction:column;gap:6px;flex:1 1 190px;min-width:0}
+.waitlist-field input{width:100%;box-sizing:border-box;padding:13px 14px;min-height:48px;border-radius:12px}
+.waitlist-fields .btn{flex:1 1 190px;justify-content:center;text-align:center}
+.btn.waitlist-btn{background:#0285ED;color:#fff;border-color:#0163B8}
+@media(max-width:560px){.cta,.listen{grid-template-columns:1fr;gap:14px}}
