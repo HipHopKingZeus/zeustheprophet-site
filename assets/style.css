@@ -378,6 +378,13 @@ button.track:focus-visible{outline:3px solid #F3D58A;outline-offset:2px}
 .track.playing .t-play svg{margin-left:0}
 .track-embed{margin-top:10px}
 .track-embed iframe{width:100%;border:0;border-radius:12px;display:block;background:#111}
+.track-embed audio{width:100%;display:block}
+.audio-player{margin-top:18px;padding:16px;border:1px solid var(--line);border-radius:16px;background:var(--ink-2)}
+.audio-player .ap-t{display:block;font-weight:700;margin-bottom:10px;color:var(--text)}
+.audio-player audio{width:100%;display:block}
+.audio-player .ap-alt{display:inline-block;margin-top:10px;font-size:13px;color:var(--muted);text-decoration:underline}
+.ep-note{margin:0;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--ink-2);color:var(--lede);font-size:15px}
+.ep-note a{color:var(--ice)}
 
 /* ---------- button symmetry (Dec 2026) ---------- */
 .btn{text-align:center}
