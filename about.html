@@ -367,6 +367,7 @@
 html{ scroll-behavior:smooth; }
 @media (prefers-reduced-motion: reduce){ html{ scroll-behavior:auto; } }
 section[id], div[id], main[id]{ scroll-margin-top:104px; }
+main#main > section.section{ padding-top:calc(104px + env(safe-area-inset-top,0px)); }
 a:focus-visible, button:focus-visible{ outline:3px solid #F3D58A; outline-offset:2px; }
 @media (pointer:coarse){
   header nav a{ min-height:44px; display:inline-flex; align-items:center; }
