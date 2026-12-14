@@ -162,7 +162,8 @@
     .hub a.item small { display: block; font-weight: 400; color: var(--muted); font-size: .85rem; margin-top: .15rem; }
     .hub a.primary { background: linear-gradient(180deg, #fbe7ad, var(--sun) 45%, #d8a443); color: var(--ink); border-color: transparent; }
     .hub a.primary small { color: #3b2a0b; }
-    .hub .back { display: inline-block; margin-top: 2rem; font-size: .9rem; }
+    .hub .back { display: inline-flex; align-items: center; min-height: 44px; margin-top: 1.25rem; font-size: .9rem; }
+    footer nav a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 .5rem; }
     @media (prefers-reduced-motion: reduce) { .js .reveal { transition: none; } }
   </style>
 </head>
@@ -176,27 +177,26 @@
     <p class="motto reveal">“Actions speak louder than words but the message behind the action is a universal language.”</p>
     <div class="reveal" style="display:grid;gap:.75rem;margin:0 0 1.6rem;text-align:left">
       <div style="padding:1rem 1.2rem;border-radius:16px;border:1px solid rgba(243,213,138,.4);background:rgba(4,17,15,.55)">
-        <strong style="display:block;margin-bottom:.5rem">Unity feat. NJE &amp; Mez — play it right here</strong>
+        <strong style="display:block;margin-bottom:.5rem">Unity feat. NJE &amp; Mez: play it right here</strong>
         <audio controls preload="none" src="assets/audio/unity.mp3" style="width:100%" aria-label="Unity by Zeus The Prophet featuring NJE and Mez"></audio>
       </div>
       <div style="padding:1rem 1.2rem;border-radius:16px;border:1px solid rgba(243,213,138,.4);background:rgba(4,17,15,.55)">
-        <strong style="display:block;margin-bottom:.5rem">Free Palestine — play it right here</strong>
+        <strong style="display:block;margin-bottom:.5rem">Free Palestine, track 4 of the EP: play it right here</strong>
         <audio controls preload="none" src="assets/audio/free-palestine.mp3" style="width:100%" aria-label="Free Palestine by Zeus The Prophet"></audio>
       </div>
     </div>
     <ul>
-      <li class="reveal"><a class="item primary" href="/podcast">Latest episodes of The Zeus Podcast<small>Watch and listen right here on this site</small></a></li>
+      <li class="reveal"><a class="item primary" href="/podcast">The Zeus Podcast<small>Watch and listen to every episode right here</small></a></li>
       <li class="reveal"><a class="item" href="https://podcasts.apple.com/au/podcast/the-zeus-podcast/id1870829275" rel="noopener noreferrer">The Zeus Podcast on Apple Podcasts</a></li>
       <li class="reveal"><a class="item" href="https://www.youtube.com/@TheZeusPodcastNetwork" rel="noopener noreferrer">Watch the episodes<small>YouTube</small></a></li>
-      <li class="reveal"><a class="item" href="/podcast">The Zeus Podcast: episode hub<small>All episodes, right here</small></a></li>
-      <li class="reveal"><a class="item" href="/music">The Music: every track<small>The Rise of the Prophet, track by track</small></a></li>
+      <li class="reveal"><a class="item" href="/music">The Music<small>The Rise of the Prophet EP, play every track right here</small></a></li>
       <li class="reveal"><a class="item" href="/press-kit">Press Kit<small>Bio, facts, artwork and booking contact</small></a></li>
-      <li class="reveal"><a class="item" href="/music">The Rise of the Prophet<small>EP · play every track right here</small></a></li>
       <li class="reveal"><a class="item" href="https://music.apple.com/au/album/the-rise-of-the-prophet/1889266745" rel="noopener noreferrer">The Rise of the Prophet<small>EP · Apple Music</small></a></li>
       <li class="reveal"><a class="item" href="/music#singles">New single: Unity feat. NJE &amp; Mez<small>Play it on the Music page</small></a></li>
-      <li class="reveal"><a class="item" href="/#circle">Join The Prophet’s Circle<small>Free community on Instagram</small></a></li>
+      <li class="reveal"><a class="item" href="/#circle">Join the waitlist<small>The Prophet’s Circle, free to join</small></a></li>
       <li class="reveal"><a class="item" href="https://iqualityonline.com/" rel="noopener noreferrer">Books and guides<small>I.Quality Online shop</small></a></li>
       <li class="reveal"><a class="item" href="https://tagg.com.au/zeus-the-prophet/" rel="noopener noreferrer">Read the TAGG interview</a></li>
+      <li class="reveal"><a class="item" href="https://iqualityonline.com/services/" rel="noopener noreferrer">Work with me<small>See the services on I.Quality Online</small></a></li>
       <li class="reveal"><a class="item" href="https://ig.me/m/theofficialzeuspodcast" rel="noopener noreferrer">Bookings and press<small>Message the show on Instagram</small></a></li>
     </ul>
     <a class="back reveal" href="/">zeustheprophet.com</a>
@@ -234,7 +234,7 @@
 #backToTopBtn{
   position:fixed; right:18px; bottom:22px; z-index:999;
   display:inline-flex; align-items:center; gap:6px;
-  padding:12px 18px; border-radius:999px;
+  padding:12px 18px; min-height:44px; border-radius:999px;
   background:#0285ED; color:#FFFFFF; border:1px solid #0163B8;
   font:600 15px/1 system-ui,-apple-system,"Segoe UI",sans-serif;
   cursor:pointer; box-shadow:0 6px 18px rgba(0,0,0,.45);
@@ -243,17 +243,22 @@
 }
 #backToTopBtn.show{ opacity:1; pointer-events:auto; transform:translateY(0); }
 #backToTopBtn:focus-visible{ outline:3px solid #FFFFFF; outline-offset:2px; }
-@media (max-width:600px){ #backToTopBtn{ right:12px; bottom:16px; padding:11px 15px; } }
+@media (max-width:600px){ #backToTopBtn{ right:10px; bottom:12px; width:44px; height:44px; padding:0; justify-content:center; font-size:18px; } #backToTopBtn .btt-t{display:none} }
 </style>
-<button id="backToTopBtn" type="button" aria-label="Back to top" title="Back to top">&#8593; Top</button>
+<button id="backToTopBtn" type="button" aria-label="Back to top" title="Back to top">&#8593;<span class="btt-t"> Top</span></button>
 
 <script>
 (function(){
   var btn = document.getElementById('backToTopBtn');
   if(!btn) return;
   var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var last = window.scrollY, phone = window.matchMedia('(max-width:600px)');
   function onScroll(){
-    if(window.scrollY > 600){ btn.classList.add('show'); } else { btn.classList.remove('show'); }
+    var y = window.scrollY, up = y < last - 8, down = y > last + 8;
+    if(y <= 600){ btn.classList.remove('show'); }
+    else if(phone.matches){ if(up){ btn.classList.add('show'); } else if(down){ btn.classList.remove('show'); } }
+    else { btn.classList.add('show'); }
+    if(up || down){ last = y; }
   }
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();

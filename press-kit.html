@@ -33,7 +33,7 @@
 <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
 <link rel="manifest" href="/manifest.json">
 <link rel="preload" as="image" href="assets/logo-mark.webp" type="image/webp" fetchpriority="high">
-<link rel="stylesheet" href="assets/style.css?v=12">
+<link rel="stylesheet" href="assets/style.css?v=13">
 <script>document.documentElement.classList.add('js');</script>
 <style>.skip-link{position:absolute;left:16px;top:-70px;z-index:100;padding:12px 18px;border-radius:999px;background:#14a0ff;color:#fff;font-weight:700;font-size:16px;text-decoration:none;transition:top .2s ease}.skip-link:focus{top:12px;outline:2px solid #8cc8ff;outline-offset:3px}</style>
 <script type="application/ld+json">
@@ -357,7 +357,7 @@
 #backToTopBtn{
   position:fixed; right:18px; bottom:22px; z-index:999;
   display:inline-flex; align-items:center; gap:6px;
-  padding:12px 18px; border-radius:999px;
+  padding:12px 18px; min-height:44px; border-radius:999px;
   background:#0285ED; color:#FFFFFF; border:1px solid #0163B8;
   font:600 15px/1 system-ui,-apple-system,"Segoe UI",sans-serif;
   cursor:pointer; box-shadow:0 6px 18px rgba(0,0,0,.45);
@@ -366,17 +366,22 @@
 }
 #backToTopBtn.show{ opacity:1; pointer-events:auto; transform:translateY(0); }
 #backToTopBtn:focus-visible{ outline:3px solid #FFFFFF; outline-offset:2px; }
-@media (max-width:600px){ #backToTopBtn{ right:12px; bottom:16px; padding:11px 15px; } }
+@media (max-width:600px){ #backToTopBtn{ right:10px; bottom:12px; width:44px; height:44px; padding:0; justify-content:center; font-size:18px; } #backToTopBtn .btt-t{display:none} }
 </style>
-<button id="backToTopBtn" type="button" aria-label="Back to top" title="Back to top">&#8593; Top</button>
+<button id="backToTopBtn" type="button" aria-label="Back to top" title="Back to top">&#8593;<span class="btt-t"> Top</span></button>
 
 <script>
 (function(){
   var btn = document.getElementById('backToTopBtn');
   if(!btn) return;
   var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var last = window.scrollY, phone = window.matchMedia('(max-width:600px)');
   function onScroll(){
-    if(window.scrollY > 600){ btn.classList.add('show'); } else { btn.classList.remove('show'); }
+    var y = window.scrollY, up = y < last - 8, down = y > last + 8;
+    if(y <= 600){ btn.classList.remove('show'); }
+    else if(phone.matches){ if(up){ btn.classList.add('show'); } else if(down){ btn.classList.remove('show'); } }
+    else { btn.classList.add('show'); }
+    if(up || down){ last = y; }
   }
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();

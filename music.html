@@ -33,7 +33,7 @@
 <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
 <link rel="manifest" href="/manifest.json">
 <link rel="preload" as="image" href="assets/logo-mark.webp" type="image/webp" fetchpriority="high">
-<link rel="stylesheet" href="assets/style.css?v=12">
+<link rel="stylesheet" href="assets/style.css?v=13">
 <script>document.documentElement.classList.add('js');</script>
 <style>.skip-link{position:absolute;left:16px;top:-70px;z-index:100;padding:12px 18px;border-radius:999px;background:#14a0ff;color:#fff;font-weight:700;font-size:16px;text-decoration:none;transition:top .2s ease}.skip-link:focus{top:12px;outline:2px solid #8cc8ff;outline-offset:3px}</style>
 <script type="application/ld+json">
@@ -373,7 +373,16 @@
   ]
 }
 </script>
-<style>.t-line{display:block;font-size:.82rem;color:#b9a86a;font-weight:500;letter-spacing:.01em;margin-top:2px}</style>
+<style>.t-line{display:block;font-size:.82rem;color:#b9a86a;font-weight:500;letter-spacing:.01em;margin-top:2px}
+/* Phones: the description sits under the title, full width, and the play button stays on the first row */
+@media (max-width:760px){
+  button.track{display:grid;grid-template-columns:auto auto minmax(0,1fr) auto;column-gap:12px;row-gap:8px;align-items:center}
+  button.track .t-num{grid-column:1;grid-row:1}
+  button.track .t-thumb{grid-column:2;grid-row:1}
+  button.track .t-name{grid-column:3;grid-row:1;min-width:0;overflow-wrap:anywhere}
+  button.track .t-play{grid-column:4;grid-row:1;margin-left:0}
+  button.track .t-line{grid-column:1 / -1;grid-row:2;margin-top:0;font-size:.9rem;line-height:1.5}
+}</style>
 </head>
 <body>
 <a class="skip-link" href="#top">Skip to main content</a>
@@ -437,7 +446,7 @@
         <li class="track-item"><button type="button" class="track" data-audio="assets/audio/let-there-be-light.mp3" aria-expanded="false" aria-label="Play Let There Be Light right here on this page"><span class="t-num">01</span><img class="t-thumb" src="assets/rise-of-the-prophet-cover-240.webp" alt="" width="120" height="120" loading="lazy"><span class="t-name">Let There Be Light</span><span class="t-line">The opening statement. High energy, faith first, no shortcuts.</span><span class="t-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span></button><div class="track-embed" hidden></div></li>
         <li class="track-item"><button type="button" class="track" data-audio="assets/audio/remember-me.mp3" aria-expanded="false" aria-label="Play Remember Me right here on this page"><span class="t-num">02</span><img class="t-thumb" src="assets/rise-of-the-prophet-cover-240.webp" alt="" width="120" height="120" loading="lazy"><span class="t-name">Remember Me</span><span class="t-line">Zeus solo, in the golden era tradition: craft first, message always.</span><span class="t-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span></button><div class="track-embed" hidden></div></li>
         <li class="track-item"><button type="button" class="track" data-audio="assets/audio/ancient-rhymez.mp3" aria-expanded="false" aria-label="Play Ancient Rhymez feat. Trix William right here on this page"><span class="t-num">03</span><img class="t-thumb" src="assets/rise-of-the-prophet-cover-240.webp" alt="" width="120" height="120" loading="lazy"><span class="t-name">Ancient Rhymez <span class="t-feat">feat. Trix William</span></span><span class="t-line">Zeus and Trix William, trading ancient rhymez in the boom bap tradition.</span><span class="t-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span></button><div class="track-embed" hidden></div></li>
-        <li class="track-item"><button type="button" class="track" data-audio="assets/audio/free-palestine.mp3" aria-expanded="false" aria-label="Play Free Palestine right here on this page"><span class="t-num">04</span><img class="t-thumb" src="assets/rise-of-the-prophet-cover-240.webp" alt="" width="120" height="120" loading="lazy"><span class="t-name">Free Palestine</span><span class="t-line">The stripped back centrepiece of the EP. A call for peace and freedom, first released as a standalone single on 11 January 2025.</span><span class="t-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span></button><div class="track-embed" hidden></div></li>
+        <li class="track-item"><button type="button" class="track" data-audio="assets/audio/free-palestine.mp3" aria-expanded="false" aria-label="Play Free Palestine right here on this page"><span class="t-num">04</span><img class="t-thumb" src="assets/rise-of-the-prophet-cover-240.webp" alt="" width="120" height="120" loading="lazy"><span class="t-name">Free Palestine</span><span class="t-line">Track 4 on The Rise of the Prophet EP. The stripped back centrepiece, a call for peace and freedom.</span><span class="t-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span></button><div class="track-embed" hidden></div></li>
         <li class="track-item"><button type="button" class="track" aria-expanded="false" aria-label="Play Silver Tongue right here on this page"><span class="t-num">05</span><img class="t-thumb" src="assets/rise-of-the-prophet-cover-240.webp" alt="" width="120" height="120" loading="lazy"><span class="t-name">Silver Tongue</span><span class="t-line">Zeus solo. Lyric driven, golden era to the core.</span><span class="t-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span></button><div class="track-embed keep" hidden><p class="ep-note">This track is part of the free EP. <a href="#free-ep">Get the free EP below</a> and the full track is yours to keep, or hear the whole record track by track right here.</p></div></li>
         <li class="track-item"><button type="button" class="track" data-embed="https://open.spotify.com/embed/track/0FLT6XVUJszWKCe3RCQIkn?utm_source=generator&amp;theme=0" aria-expanded="false" aria-label="Play The International Way feat. Young Noble right here on this page"><span class="t-num">06</span><img class="t-thumb" src="assets/rise-of-the-prophet-cover-240.webp" alt="" width="120" height="120" loading="lazy"><span class="t-name">The International Way <span class="t-feat">feat. Young Noble</span></span><span class="t-line">Zeus alongside Young Noble: Melbourne to the world.</span><span class="t-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span></button><div class="track-embed" hidden></div></li>
         <li class="track-item"><button type="button" class="track" data-embed="https://www.youtube-nocookie.com/embed/UtAXPhhyLVw?rel=0" data-vh="315" aria-expanded="false" aria-label="Play The Art of War feat. Shorty Mic & Bear Flame right here on this page"><span class="t-num">07</span><img class="t-thumb" src="assets/rise-of-the-prophet-cover-240.webp" alt="" width="120" height="120" loading="lazy"><span class="t-name">The Art of War <span class="t-feat">feat. Shorty Mic &amp; Bear Flame</span></span><span class="t-line">A three-way lyrical standoff with Shorty Mic and Bear Flame.</span><span class="t-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span></button><div class="track-embed" hidden></div></li>
@@ -637,7 +646,7 @@
 #backToTopBtn{
   position:fixed; right:18px; bottom:22px; z-index:999;
   display:inline-flex; align-items:center; gap:6px;
-  padding:12px 18px; border-radius:999px;
+  padding:12px 18px; min-height:44px; border-radius:999px;
   background:#0285ED; color:#FFFFFF; border:1px solid #0163B8;
   font:600 15px/1 system-ui,-apple-system,"Segoe UI",sans-serif;
   cursor:pointer; box-shadow:0 6px 18px rgba(0,0,0,.45);
@@ -646,17 +655,22 @@
 }
 #backToTopBtn.show{ opacity:1; pointer-events:auto; transform:translateY(0); }
 #backToTopBtn:focus-visible{ outline:3px solid #FFFFFF; outline-offset:2px; }
-@media (max-width:600px){ #backToTopBtn{ right:12px; bottom:16px; padding:11px 15px; } }
+@media (max-width:600px){ #backToTopBtn{ right:10px; bottom:12px; width:44px; height:44px; padding:0; justify-content:center; font-size:18px; } #backToTopBtn .btt-t{display:none} }
 </style>
-<button id="backToTopBtn" type="button" aria-label="Back to top" title="Back to top">&#8593; Top</button>
+<button id="backToTopBtn" type="button" aria-label="Back to top" title="Back to top">&#8593;<span class="btt-t"> Top</span></button>
 
 <script>
 (function(){
   var btn = document.getElementById('backToTopBtn');
   if(!btn) return;
   var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var last = window.scrollY, phone = window.matchMedia('(max-width:600px)');
   function onScroll(){
-    if(window.scrollY > 600){ btn.classList.add('show'); } else { btn.classList.remove('show'); }
+    var y = window.scrollY, up = y < last - 8, down = y > last + 8;
+    if(y <= 600){ btn.classList.remove('show'); }
+    else if(phone.matches){ if(up){ btn.classList.add('show'); } else if(down){ btn.classList.remove('show'); } }
+    else { btn.classList.add('show'); }
+    if(up || down){ last = y; }
   }
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();

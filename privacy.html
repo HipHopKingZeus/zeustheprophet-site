@@ -34,7 +34,7 @@
 <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
 <link rel="manifest" href="/manifest.json">
 <link rel="preload" as="image" href="assets/logo-mark.webp" type="image/webp" fetchpriority="high">
-<link rel="stylesheet" href="assets/style.css?v=12">
+<link rel="stylesheet" href="assets/style.css?v=13">
 <script>document.documentElement.classList.add('js');</script>
 <style>.skip-link{position:absolute;left:16px;top:-70px;z-index:100;padding:12px 18px;border-radius:999px;background:#14a0ff;color:#fff;font-weight:700;font-size:16px;text-decoration:none;transition:top .2s ease}.skip-link:focus{top:12px;outline:2px solid #8cc8ff;outline-offset:3px}</style>
 <script type="application/ld+json">
@@ -249,7 +249,7 @@
 <main id="main">
 <section class="section"><div class="wrap">
 <h1>Privacy Policy</h1>
-<p><strong>I.Quality Online — ABN 13 545 613 551</strong><br>
+<p><strong>I.Quality Online, ABN 13 545 613 551</strong><br>
 <strong>Last updated: 8 December 2026</strong></p>
 <p>This policy covers zeustheprophet.com, the official website of Zeus The Prophet, which is run by I.Quality Online. The same policy also sits on iqualityonline.com.</p>
 <h2>1. Our promise</h2>
@@ -257,7 +257,7 @@
 <p>This policy is written to align with the Privacy Act 1988 and the Australian Privacy Principles.</p>
 <h2>2. What we collect</h2>
 <p>We only collect what we need to run the business and serve you well:</p>
-<ul><li><strong>Contact details</strong> — your name and email address when you sign up for updates, contact us, or join The Prophet's Circle</li><li><strong>Order details</strong> — what you bought, when, and the details needed to deliver it. Payments for our products are processed by the selling platform, such as Gumroad or Fourthwall. Those platforms collect and handle your payment details under their own privacy policies. We do not see or store your full card details</li><li><strong>Service details</strong> — when you book a service with us, the information you give us about yourself and your project so we can do the work</li><li><strong>Messages</strong> — the content of emails and messages you send us, so we can reply and keep a record of what was agreed</li><li><strong>Website usage information</strong> — general analytics about how our websites are visited, such as pages viewed and approximate location, collected through standard website analytics tools in a way that helps us improve the sites</li></ul>
+<ul><li><strong>Contact details</strong>: your name and email address when you sign up for updates, contact us, or join The Prophet's Circle</li><li><strong>Order details</strong>: what you bought, when, and the details needed to deliver it. Payments for our products are processed by the selling platform, such as Gumroad or Fourthwall. Those platforms collect and handle your payment details under their own privacy policies. We do not see or store your full card details</li><li><strong>Service details</strong>: when you book a service with us, the information you give us about yourself and your project so we can do the work</li><li><strong>Messages</strong>: the content of emails and messages you send us, so we can reply and keep a record of what was agreed</li><li><strong>Website usage information</strong>: general analytics about how our websites are visited, such as pages viewed and approximate location, collected through standard website analytics tools in a way that helps us improve the sites</li></ul>
 <h2>3. How we use it</h2>
 <p>We use personal information to:</p>
 <ul><li>Deliver the products and services you have asked for</li><li>Send updates, new release news and offers you have signed up to receive</li><li>Reply to your questions and messages</li><li>Run and improve our websites and our work</li><li>Meet our legal and accounting obligations</li></ul>
@@ -361,7 +361,7 @@ I.Quality Online · ABN 13 545 613 551 · Melbourne, Australia</p>
 #backToTopBtn{
   position:fixed; right:18px; bottom:22px; z-index:999;
   display:inline-flex; align-items:center; gap:6px;
-  padding:12px 18px; border-radius:999px;
+  padding:12px 18px; min-height:44px; border-radius:999px;
   background:#0285ED; color:#FFFFFF; border:1px solid #0163B8;
   font:600 15px/1 system-ui,-apple-system,"Segoe UI",sans-serif;
   cursor:pointer; box-shadow:0 6px 18px rgba(0,0,0,.45);
@@ -370,17 +370,22 @@ I.Quality Online · ABN 13 545 613 551 · Melbourne, Australia</p>
 }
 #backToTopBtn.show{ opacity:1; pointer-events:auto; transform:translateY(0); }
 #backToTopBtn:focus-visible{ outline:3px solid #FFFFFF; outline-offset:2px; }
-@media (max-width:600px){ #backToTopBtn{ right:12px; bottom:16px; padding:11px 15px; } }
+@media (max-width:600px){ #backToTopBtn{ right:10px; bottom:12px; width:44px; height:44px; padding:0; justify-content:center; font-size:18px; } #backToTopBtn .btt-t{display:none} }
 </style>
-<button id="backToTopBtn" type="button" aria-label="Back to top" title="Back to top">&#8593; Top</button>
+<button id="backToTopBtn" type="button" aria-label="Back to top" title="Back to top">&#8593;<span class="btt-t"> Top</span></button>
 
 <script>
 (function(){
   var btn = document.getElementById('backToTopBtn');
   if(!btn) return;
   var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var last = window.scrollY, phone = window.matchMedia('(max-width:600px)');
   function onScroll(){
-    if(window.scrollY > 600){ btn.classList.add('show'); } else { btn.classList.remove('show'); }
+    var y = window.scrollY, up = y < last - 8, down = y > last + 8;
+    if(y <= 600){ btn.classList.remove('show'); }
+    else if(phone.matches){ if(up){ btn.classList.add('show'); } else if(down){ btn.classList.remove('show'); } }
+    else { btn.classList.add('show'); }
+    if(up || down){ last = y; }
   }
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
