@@ -282,5 +282,15 @@ a:focus-visible, button:focus-visible{ outline:3px solid #F3D58A; outline-offset
 footer a{ font-size:1rem; }
 </style>
 <script data-goatcounter="https://zeustheprophet.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<script>
+document.addEventListener("play", function (event) {
+  var players = document.querySelectorAll("audio");
+  players.forEach(function (player) {
+    if (player !== event.target) {
+      player.pause();
+    }
+  });
+}, true);
+</script>
 </body>
 </html>
