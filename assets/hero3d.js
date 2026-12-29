@@ -342,9 +342,20 @@
 
   if ('IntersectionObserver' in window){
     new IntersectionObserver(function(es){
-      inView = es[0].isIntersecting; inView ? start() : stop();
+      inView = es[0].isIntersecting;
+      if (inView){ layout(); start(); } else { stop(); }
     }, {threshold:0}).observe(hero);
   }
+  /* watchdog: if the GPU context dies or the loop stalls while the hero is
+     on screen, drop to the flat fallback logo instead of a blank hero */
+  setInterval(function(){
+    if (!ready || root.classList.contains('no3d')) return;
+    try {
+      var gl = renderer.getContext();
+      if (gl && gl.isContextLost()){ fail(new Error('webgl context lost')); return; }
+    } catch (e) { fail(e); return; }
+    if (inView && !document.hidden && !running && !reduce) start();
+  }, 1200);
   document.addEventListener('visibilitychange', function(){ document.hidden ? stop() : start(); });
   var rt; window.addEventListener('resize', function(){ clearTimeout(rt); rt = setTimeout(layout, 80); });
   window.addEventListener('load', function(){ layout(); });
